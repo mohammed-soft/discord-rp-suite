@@ -1,0 +1,1328 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>discord-rp-suite | لوحة التحكم والقيادة الإدارية الفاخرة</title>
+    <!-- Google Fonts: Cairo & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome 6 Pro/Free Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#f59e0b',
+                        'primary-dark': '#d97706',
+                        'primary-light': '#fbbf24',
+                        dark: {
+                            950: '#090d16',
+                            900: '#0f1523',
+                            850: '#141d2e',
+                            800: '#1a263c',
+                            700: '#253552',
+                            600: '#364a70'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Cairo', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-dark-950 text-slate-100 font-sans antialiased min-h-screen flex flex-col selection:bg-amber-500 selection:text-black">
+
+    <!-- 🔒 LOGIN OVERLAY -->
+    <div id="login-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-xl transition-all duration-300">
+        <div class="glass-card w-full max-w-lg p-10 rounded-3xl border border-white/15 shadow-2xl relative overflow-hidden">
+            <div class="absolute -top-16 -right-16 w-52 h-52 bg-amber-500/20 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute -bottom-16 -left-16 w-52 h-52 bg-indigo-500/20 rounded-full blur-3xl pointer-events-none"></div>
+            
+            <div class="text-center mb-8 relative">
+                <div class="w-20 h-20 rounded-3xl bg-amber-500/20 border-2 border-amber-500/40 flex items-center justify-center mx-auto mb-4 shadow-xl shadow-amber-500/20">
+                    <i class="fa-solid fa-crown text-3xl text-amber-400"></i>
+                </div>
+                <h1 class="text-3xl font-black text-white tracking-wide">discord-rp-suite CONTROL</h1>
+                <p class="text-base text-slate-300 font-semibold mt-1">لوحة القيادة والإدارة الشاملة الفاخرة</p>
+            </div>
+
+            <form id="login-form" class="space-y-5">
+                <div>
+                    <label class="block text-sm font-bold text-slate-200 mb-2">اسم المشرف (اختياري)</label>
+                    <div class="relative">
+                        <i class="fa-solid fa-user absolute right-4 top-4 text-base text-slate-400"></i>
+                        <input type="text" id="login-username" value="admin" placeholder="اسم المشرف" class="w-full pr-12 pl-4 py-3.5 bg-dark-850 border border-white/15 rounded-2xl text-base text-white focus:border-amber-400 focus:outline-none focus:ring-2 focus:ring-amber-400/30 transition">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-sm font-bold text-slate-200 mb-2">كلمة المرور الأمنية</label>
+                    <div class="relative">
+                        <i class="fa-solid fa-lock absolute right-4 top-4 text-base text-slate-400"></i>
+                        <input type="password" id="login-password" value="admin123" placeholder="••••••••" required class="w-full pr-12 pl-4 py-3.5 bg-dark-850 border border-white/15 rounded-2xl text-base text-white focus:border-amber-400 focus:outline-none focus:ring-2 focus:ring-amber-400/30 transition">
+                    </div>
+                </div>
+                <div id="login-error" class="text-sm text-rose-400 text-center hidden font-bold"></div>
+                <button type="submit" id="login-submit-btn" class="w-full py-4 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-dark-950 font-black rounded-2xl text-lg shadow-xl shadow-amber-500/30 transition duration-200 flex items-center justify-center gap-3 mt-4">
+                    <i class="fa-solid fa-right-to-bracket text-xl"></i>
+                    <span>تسجيل الدخول للنظام</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 🌐 MAIN APP WRAPPER -->
+    <div id="app-wrapper" class="hidden flex h-screen w-screen overflow-hidden bg-dark-950">
+
+        <!-- 📌 RIGHT FIXED & STICKY SIDEBAR -->
+        <aside class="w-80 bg-dark-900 border-l border-white/10 flex flex-col flex-shrink-0 sticky top-0 h-screen overflow-hidden z-40 shadow-2xl">
+            <!-- BRAND HEADER -->
+            <div class="p-5 border-b border-white/10 flex items-center gap-4 bg-dark-950/60">
+                <img id="sidebar-guild-icon" src="https://example.com/your-server-banner.png" alt="Server" class="w-13 h-13 rounded-2xl border-2 border-amber-400/50 shadow-lg object-cover">
+                <div>
+                    <h2 class="font-black text-lg text-white tracking-wide flex items-center gap-2">
+                        <span>discord-rp-suite</span>
+                        <span class="text-xs px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 font-bold">متصل</span>
+                    </h2>
+                    <p id="guild-name-display" class="text-sm text-amber-200/90 font-bold truncate max-w-[160px]">Discord RP Suite</p>
+                </div>
+            </div>
+
+            <!-- NAVIGATION ITEMS -->
+            <nav class="flex-1 overflow-y-auto px-3 py-4 space-y-1.5 custom-scrollbar">
+                <!-- Overview -->
+                <button data-tab="overview" class="nav-btn active">
+                    <i class="fa-solid fa-chart-pie text-emerald-400"></i>
+                    <span>النظرة العامة (Overview)</span>
+                </button>
+
+                <!-- Section: Administration Hub -->
+                <div class="px-3 pt-4 pb-1 text-xs font-black text-amber-400/90 uppercase tracking-wider flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+                    <span>مركز إدارة السيرفر</span>
+                </div>
+                <button data-tab="ranks" class="nav-btn">
+                    <i class="fa-solid fa-sitemap text-amber-400"></i>
+                    <span>شجرة الرتب والنقاط</span>
+                </button>
+                <button data-tab="staff" class="nav-btn">
+                    <i class="fa-solid fa-users-viewfinder text-blue-400"></i>
+                    <span>دليل وسجل الإداريين</span>
+                </button>
+                <button data-tab="members" class="nav-btn">
+                    <i class="fa-solid fa-users text-teal-400"></i>
+                    <span>دليل وسجل اللاعبين</span>
+                </button>
+                <button data-tab="logs" class="nav-btn">
+                    <i class="fa-solid fa-list-check text-indigo-400"></i>
+                    <span>مصفوفة قنوات اللوقات</span>
+                </button>
+                <button data-tab="permissions" class="nav-btn">
+                    <i class="fa-solid fa-key text-rose-400"></i>
+                    <span>مركز الصلاحيات الشامل</span>
+                </button>
+
+                <!-- Section: Systems & Tickets -->
+                <div class="px-3 pt-4 pb-1 text-xs font-black text-cyan-400/90 uppercase tracking-wider flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
+                    <span>الأنظمة والدعم الفني</span>
+                </div>
+                <button data-tab="systems" class="nav-btn">
+                    <i class="fa-solid fa-cubes text-cyan-400"></i>
+                    <span>أنظمة البوت (21 نظام)</span>
+                </button>
+                <button data-tab="tickets" class="nav-btn">
+                    <i class="fa-solid fa-ticket text-amber-400"></i>
+                    <span>نظام التذاكر ومنشنات الأقسام</span>
+                </button>
+                <button data-tab="protection" class="nav-btn">
+                    <i class="fa-solid fa-shield-virus text-red-400"></i>
+                    <span>الحماية والأمان والسبام</span>
+                </button>
+
+                <!-- Section: Voice & Community -->
+                <div class="px-3 pt-4 pb-1 text-xs font-black text-sky-400/90 uppercase tracking-wider flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-sky-400"></span>
+                    <span>الصوتيات والتسجيل</span>
+                </div>
+                <button data-tab="voice" class="nav-btn">
+                    <i class="fa-solid fa-microphone-lines text-sky-400"></i>
+                    <span>الصوتيات وطابور الانتظار</span>
+                </button>
+                <button data-tab="onboarding" class="nav-btn">
+                    <i class="fa-solid fa-door-open text-emerald-400"></i>
+                    <span>التقديمات والترحيب والتفعيل</span>
+                </button>
+                <button data-tab="rules" class="nav-btn">
+                    <i class="fa-solid fa-book-bookmark text-yellow-400"></i>
+                    <span>اللوائح والتعميمات والباند</span>
+                </button>
+
+                <!-- Section: Operations -->
+                <div class="px-3 pt-4 pb-1 text-xs font-black text-purple-400/90 uppercase tracking-wider flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-purple-400"></span>
+                    <span>العمليات والأمان</span>
+                </div>
+                <button data-tab="deploy" class="nav-btn">
+                    <i class="fa-solid fa-rocket text-purple-400"></i>
+                    <span>نشر اللوحات والنسخ الاحتياطي</span>
+                </button>
+            </nav>
+
+            <!-- FOOTER USER INFO -->
+            <div class="p-4 border-t border-white/10 flex items-center justify-between bg-dark-950/60">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-400 shadow-md">
+                        <i class="fa-solid fa-user-shield text-lg"></i>
+                    </div>
+                    <div>
+                        <p class="font-black text-white text-sm" id="user-display-name">المشرف العام</p>
+                        <p class="text-xs text-emerald-400 font-bold flex items-center gap-1">
+                            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                            <span>لوحة مؤمنة 🔒</span>
+                        </p>
+                    </div>
+                </div>
+                <button id="logout-btn" title="تسجيل الخروج" class="p-2.5 text-slate-400 hover:text-rose-400 hover:bg-rose-500/10 rounded-xl transition">
+                    <i class="fa-solid fa-right-from-bracket text-base"></i>
+                </button>
+            </div>
+        </aside>
+
+        <!-- 🖥️ MAIN CONTENT CONTAINER -->
+        <main class="flex-1 flex flex-col h-screen overflow-hidden bg-dark-950 relative min-w-0">
+            <!-- TOP NAVBAR -->
+            <header class="h-20 border-b border-white/10 bg-dark-900/70 backdrop-blur-xl flex items-center justify-between px-8 z-20">
+                <div class="flex items-center gap-4">
+                    <h2 id="current-tab-title" class="text-2xl sm:text-3xl font-black text-white flex items-center gap-3">
+                        <i class="fa-solid fa-chart-pie text-emerald-400"></i>
+                        <span>النظرة العامة (Overview)</span>
+                    </h2>
+                    <span id="tab-badge" class="text-xs px-3 py-1 rounded-xl bg-white/5 text-amber-300 border border-amber-500/20 font-mono font-bold">Discord Live Connected</span>
+                </div>
+
+                <div class="flex items-center gap-4">
+                    <div class="flex items-center gap-2.5 px-4 py-2 rounded-2xl bg-dark-850 border border-white/10 text-sm">
+                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                        <span class="text-slate-300 font-mono font-bold">Ping: <strong id="bot-ping" class="text-emerald-400">-- ms</strong></span>
+                    </div>
+                    <button id="refresh-global-btn" title="تحديث البيانات فورياً" class="px-4 py-2 text-slate-200 hover:text-white bg-dark-850 hover:bg-white/10 border border-white/10 rounded-2xl transition text-sm font-bold flex items-center gap-2 shadow-md">
+                        <i class="fa-solid fa-arrows-rotate text-amber-400"></i>
+                        <span>مزامنة فورية</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- TAB CONTENT CONTAINER -->
+            <div class="flex-1 overflow-y-auto p-8 custom-scrollbar">
+
+                <!-- ══════════════════════════════════════════════════════════
+                     1. OVERVIEW TAB
+                     ══════════════════════════════════════════════════════════ -->
+                <div id="tab-overview" class="tab-content space-y-8">
+                    <!-- 🌟 HERO SERVER BANNER & IDENTITY -->
+                    <div id="server-hero-card" class="server-hero-banner p-8 sm:p-10 flex flex-col lg:flex-row items-center justify-between gap-8 relative" style="background-image: url('https://example.com/your-server-banner.png');">
+                        <div class="flex flex-col sm:flex-row items-center gap-6 relative z-10 text-center sm:text-right">
+                            <div class="relative flex-shrink-0">
+                                <img id="guild-avatar-img" src="https://example.com/your-server-banner.png" alt="Server Icon" class="w-24 h-24 sm:w-28 sm:h-28 rounded-3xl border-3 border-amber-400/60 shadow-2xl object-cover">
+                                <span class="absolute -bottom-1 -right-1 w-6 h-6 bg-emerald-500 border-2 border-dark-900 rounded-full flex items-center justify-center text-xs text-white shadow-lg" title="سيرفر نشط">
+                                    <i class="fa-solid fa-check"></i>
+                                </span>
+                            </div>
+                            <div class="space-y-2">
+                                <div class="flex items-center gap-3 flex-wrap justify-center sm:justify-start">
+                                    <h1 id="hero-guild-name" class="text-3xl sm:text-4xl font-black text-white tracking-wide">Discord RP Suite</h1>
+                                    <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 text-xs font-black flex items-center gap-1.5 shadow-md">
+                                        <i class="fa-solid fa-crown text-amber-400"></i>
+                                        <span>السيرفر الرسمي المعتمد</span>
+                                    </span>
+                                </div>
+                                <p id="hero-guild-desc" class="text-base text-slate-200 font-semibold max-w-2xl">لوحة الإدارة والتحكم الشاملة في الرتب، الصلاحيات، التذاكر، وأنظمة الأمان للبوت</p>
+                                <div class="flex items-center gap-3 pt-2 text-sm justify-center sm:justify-start flex-wrap">
+                                    <span class="font-mono bg-dark-900/90 px-3 py-1.5 rounded-xl border border-white/10 flex items-center gap-2 text-slate-200 shadow-md">
+                                        <i class="fa-brands fa-discord text-indigo-400 text-base"></i>
+                                        <span id="hero-bot-tag" class="font-bold">discord-rp-suite</span>
+                                    </span>
+                                    <span class="font-mono bg-dark-900/90 px-3 py-1.5 rounded-xl border border-white/10 flex items-center gap-2 text-emerald-400 shadow-md">
+                                        <i class="fa-solid fa-bolt text-base"></i>
+                                        <span id="hero-bot-ping" class="font-bold">-- ms</span>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="relative z-10 flex flex-wrap gap-4 justify-center">
+                            <button onclick="switchTab('ranks')" class="px-6 py-3.5 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-dark-950 font-black rounded-2xl text-base shadow-xl shadow-amber-500/30 transition flex items-center gap-2.5">
+                                <i class="fa-solid fa-sitemap text-lg"></i>
+                                <span>شجرة الرتب</span>
+                            </button>
+                            <button onclick="switchTab('staff')" class="px-6 py-3.5 bg-dark-900/95 hover:bg-dark-850 text-white font-black rounded-2xl text-base border border-white/20 transition flex items-center gap-2.5 shadow-xl">
+                                <i class="fa-solid fa-users-viewfinder text-blue-400 text-lg"></i>
+                                <span>سجل الإداريين</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 📊 Stat Cards Grid -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <div class="glass-card p-6 rounded-3xl border border-white/10 flex items-center justify-between shadow-xl">
+                            <div>
+                                <p class="text-base text-slate-300 font-bold">إجمالي الأعضاء</p>
+                                <h3 id="stat-members" class="text-4xl font-black text-white font-mono mt-2">--</h3>
+                            </div>
+                            <div class="w-16 h-16 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 text-2xl shadow-lg shadow-emerald-500/10">
+                                <i class="fa-solid fa-users"></i>
+                            </div>
+                        </div>
+
+                        <div class="glass-card p-6 rounded-3xl border border-white/10 flex items-center justify-between shadow-xl">
+                            <div>
+                                <p class="text-base text-slate-300 font-bold">الرومات النشطة</p>
+                                <h3 id="stat-channels" class="text-4xl font-black text-white font-mono mt-2">--</h3>
+                            </div>
+                            <div class="w-16 h-16 rounded-2xl bg-blue-500/15 border border-blue-500/30 flex items-center justify-center text-blue-400 text-2xl shadow-lg shadow-blue-500/10">
+                                <i class="fa-solid fa-hashtag"></i>
+                            </div>
+                        </div>
+
+                        <div class="glass-card p-6 rounded-3xl border border-white/10 flex items-center justify-between shadow-xl">
+                            <div>
+                                <p class="text-base text-slate-300 font-bold">الرتب الإدارية</p>
+                                <h3 id="stat-roles" class="text-4xl font-black text-white font-mono mt-2">--</h3>
+                            </div>
+                            <div class="w-16 h-16 rounded-2xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400 text-2xl shadow-lg shadow-amber-500/10">
+                                <i class="fa-solid fa-shield"></i>
+                            </div>
+                        </div>
+
+                        <div class="glass-card p-6 rounded-3xl border border-white/10 flex items-center justify-between shadow-xl">
+                            <div>
+                                <p class="text-base text-slate-300 font-bold">الأنظمة المفعلة</p>
+                                <h3 id="stat-systems" class="text-4xl font-black text-white font-mono mt-2">--</h3>
+                            </div>
+                            <div class="w-16 h-16 rounded-2xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-cyan-400 text-2xl shadow-lg shadow-cyan-500/10">
+                                <i class="fa-solid fa-cubes"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 🛠️ Quick Status & Navigation Hub -->
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        <div class="glass-card p-7 rounded-3xl border border-white/10 col-span-2 space-y-5">
+                            <h3 class="text-xl font-black text-white flex items-center gap-3">
+                                <i class="fa-solid fa-circle-info text-amber-400"></i>
+                                <span>حالة اتصال البوت وسلامة النظام</span>
+                            </h3>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 text-sm">
+                                <div class="p-4 bg-dark-850 rounded-2xl border border-white/10">
+                                    <span class="text-slate-400 block text-xs font-bold">اسم البوت (Tag)</span>
+                                    <strong id="server-bot-tag" class="text-white font-mono text-base mt-1 block truncate">discord-rp-suite</strong>
+                                </div>
+                                <div class="p-4 bg-dark-850 rounded-2xl border border-white/10">
+                                    <span class="text-slate-400 block text-xs font-bold">مدة التشغيل المستمر</span>
+                                    <strong id="server-uptime" class="text-emerald-400 font-mono text-base mt-1 block">--</strong>
+                                </div>
+                                <div class="p-4 bg-dark-850 rounded-2xl border border-white/10">
+                                    <span class="text-slate-400 block text-xs font-bold">حالة أمان src/config</span>
+                                    <strong class="text-emerald-400 font-mono text-base mt-1 block">READ-ONLY 🔒</strong>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="glass-card p-7 rounded-3xl border border-white/10 flex flex-col justify-between space-y-4">
+                            <div>
+                                <h3 class="text-xl font-black text-white flex items-center gap-3 mb-2">
+                                    <i class="fa-solid fa-bolt text-amber-400"></i>
+                                    <span>الوصول السريع للأقسام</span>
+                                </h3>
+                                <p class="text-base text-slate-300 leading-relaxed font-medium">
+                                    يمكنك تعديل أي نظام وصلاحية مباشرة من القائمة الجانبية أو الانتقال فوراً لمركز الصلاحيات.
+                                </p>
+                            </div>
+                            <button onclick="switchTab('permissions')" class="w-full py-3.5 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-dark-950 font-black rounded-2xl text-base transition flex items-center justify-center gap-2.5 shadow-xl shadow-amber-500/25">
+                                <i class="fa-solid fa-key"></i>
+                                <span>فتح مركز الصلاحيات الشامل</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ══════════════════════════════════════════════════════════
+                     2. RANKS HIERARCHY TAB
+                     ══════════════════════════════════════════════════════════ -->
+                <div id="tab-ranks" class="tab-content hidden space-y-8">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-dark-900/80 p-6 rounded-3xl border border-white/10">
+                        <div>
+                            <h3 class="text-2xl font-black text-white flex items-center gap-3">
+                                <i class="fa-solid fa-sitemap text-amber-400"></i>
+                                <span>شجرة الرتب والنقاط الإدارية (Ranks Hierarchy)</span>
+                            </h3>
+                            <p class="text-base text-slate-300 mt-1 font-medium">تحديد الرتب، نقاط الترقية، والأهداف الأسبوعية مع إمكانية ربط كل رتبة بالديسكورد</p>
+                        </div>
+                        <div class="flex items-center gap-3 flex-wrap">
+                            <button id="add-rank-modal-btn" class="px-5 py-3 bg-amber-500 hover:bg-amber-400 text-dark-950 font-black rounded-2xl text-sm transition flex items-center gap-2 shadow-lg shadow-amber-500/25">
+                                <i class="fa-solid fa-plus"></i>
+                                <span>إضافة رتبة جديدة</span>
+                            </button>
+                            <button id="reset-ranks-btn" class="px-5 py-3 bg-dark-850 hover:bg-rose-500/20 text-rose-400 border border-rose-500/30 font-bold rounded-2xl text-sm transition flex items-center gap-2">
+                                <i class="fa-solid fa-rotate-left"></i>
+                                <span>استعادة الافتراضي</span>
+                            </button>
+                            <button id="save-ranks-btn" class="px-6 py-3 bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-400 hover:to-emerald-500 text-white font-black rounded-2xl text-sm transition flex items-center gap-2 shadow-lg shadow-emerald-500/30">
+                                <i class="fa-solid fa-floppy-disk"></i>
+                                <span>حفظ شجرة الرتب</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Search & Counter Bar -->
+                    <div class="flex items-center gap-4">
+                        <div class="relative flex-1">
+                            <i class="fa-solid fa-magnifying-glass absolute right-4 top-4 text-base text-slate-400"></i>
+                            <input type="text" id="ranks-search-input" placeholder="ابحث عن رتبة بالاسم أو الآيدي..." class="w-full pr-12 pl-4 py-3.5 bg-dark-900 border border-white/10 rounded-2xl text-base text-white focus:border-amber-400 focus:outline-none">
+                        </div>
+                        <span id="ranks-count-badge" class="px-5 py-3.5 bg-dark-900 border border-white/10 rounded-2xl text-base text-amber-400 font-mono font-black">0 رتبة</span>
+                    </div>
+
+                    <!-- Ranks Cards Grid -->
+                    <div id="ranks-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+                </div>
+
+                <!-- ══════════════════════════════════════════════════════════
+                     3. STAFF DIRECTORY TAB
+                     ══════════════════════════════════════════════════════════ -->
+                <div id="tab-staff" class="tab-content hidden space-y-8">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-dark-900/80 p-6 rounded-3xl border border-white/10">
+                        <div>
+                            <h3 class="text-2xl font-black text-white flex items-center gap-3">
+                                <i class="fa-solid fa-users-viewfinder text-blue-400"></i>
+                                <span>دليل وسجل الإداريين المباشر (Staff Directory)</span>
+                            </h3>
+                            <p class="text-base text-slate-300 mt-1 font-medium">عرض كافة الإداريين ورتبهم الهرمية، نقاطهم، وأهدافهم الأسبوعية وملفاتهم</p>
+                        </div>
+                        <div class="relative w-full sm:w-80">
+                            <i class="fa-solid fa-magnifying-glass absolute right-4 top-4 text-base text-slate-400"></i>
+                            <input type="text" id="staff-search-input" placeholder="ابحث بالاسم أو الآيدي..." class="w-full pr-12 pl-4 py-3 bg-dark-850 border border-white/10 rounded-2xl text-base text-white focus:border-blue-400 focus:outline-none">
+                        </div>
+                    </div>
+
+                    <div class="glass-card rounded-3xl border border-white/10 overflow-hidden shadow-xl">
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-right text-base">
+                                <thead class="bg-dark-900/90 text-slate-300 font-bold border-b border-white/10">
+                                    <tr>
+                                        <th class="p-5">الإداري</th>
+                                        <th class="p-5">الرتبة في الهيكل</th>
+                                        <th class="p-5">النقاط الكلية</th>
+                                        <th class="p-5">الهدف الأسبوعي</th>
+                                        <th class="p-5">الإنذارات</th>
+                                        <th class="p-5">الإجراء</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="staff-table-body" class="divide-y divide-white/10 font-medium"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ══════════════════════════════════════════════════════════
+                     3.5 MEMBERS DIRECTORY TAB
+                     ══════════════════════════════════════════════════════════ -->
+                <div id="tab-members" class="tab-content hidden space-y-8">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-dark-900/80 p-6 rounded-3xl border border-white/10">
+                        <div>
+                            <h3 class="text-2xl font-black text-white flex items-center gap-3">
+                                <i class="fa-solid fa-users text-teal-400"></i>
+                                <span>دليل وسجل اللاعبين والأعضاء (Members Directory)</span>
+                            </h3>
+                            <p class="text-base text-slate-300 mt-1 font-medium">عرض قائمة اللاعبين ورتبهم وتاريخ انضمامهم وإنذاراتهم وملفاتهم</p>
+                        </div>
+                        <div class="relative w-full sm:w-80">
+                            <i class="fa-solid fa-magnifying-glass absolute right-4 top-4 text-base text-slate-400"></i>
+                            <input type="text" id="members-search-input" placeholder="ابحث باسم اللاعب أو الآيدي..." class="w-full pr-12 pl-4 py-3 bg-dark-850 border border-white/10 rounded-2xl text-base text-white focus:border-teal-400 focus:outline-none">
+                        </div>
+                    </div>
+
+                    <div class="glass-card rounded-3xl border border-white/10 overflow-hidden shadow-xl">
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-right text-base">
+                                <thead class="bg-dark-900/90 text-slate-300 font-bold border-b border-white/10">
+                                    <tr>
+                                        <th class="p-5">اللاعب / العضو</th>
+                                        <th class="p-5">الرتب الأساسية</th>
+                                        <th class="p-5">تاريخ الانضمام</th>
+                                        <th class="p-5">التحذيرات</th>
+                                        <th class="p-5">الإجراء</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="members-table-body" class="divide-y divide-white/10 font-medium"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ══════════════════════════════════════════════════════════
+                     4. LOG CHANNELS MATRIX TAB
+                     ══════════════════════════════════════════════════════════ -->
+                <div id="tab-logs" class="tab-content hidden space-y-8">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-dark-900/80 p-6 rounded-3xl border border-white/10">
+                        <div>
+                            <h3 class="text-2xl font-black text-white flex items-center gap-3">
+                                <i class="fa-solid fa-list-check text-indigo-400"></i>
+                                <span>مصفوفة قنوات اللوقات وتفعيلها (Log Channels Matrix)</span>
+                            </h3>
+                            <p class="text-base text-slate-300 mt-1 font-medium">التحكم في تفعيل أو تعطيل أي لوق واختيار القناة المخصصة له مباشرة من السيرفر</p>
+                        </div>
+                        <div class="flex items-center gap-3 flex-wrap">
+                            <button id="reset-logs-btn" class="px-5 py-3 bg-dark-850 hover:bg-rose-500/20 text-rose-400 border border-rose-500/30 font-bold rounded-2xl text-sm transition flex items-center gap-2">
+                                <i class="fa-solid fa-rotate-left"></i>
+                                <span>استعادة الافتراضي للوقات</span>
+                            </button>
+                            <button id="save-logs-btn" class="px-6 py-3 bg-gradient-to-r from-indigo-500 to-indigo-600 hover:from-indigo-400 hover:to-indigo-500 text-white font-black rounded-2xl text-sm transition flex items-center gap-2 shadow-lg shadow-indigo-500/30">
+                                <i class="fa-solid fa-floppy-disk"></i>
+                                <span>حفظ كافة قنوات اللوقات</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Filter Bar -->
+                    <div class="flex flex-col sm:flex-row items-center gap-4">
+                        <div class="relative flex-1 w-full">
+                            <i class="fa-solid fa-magnifying-glass absolute right-4 top-4 text-base text-slate-400"></i>
+                            <input type="text" id="logs-search-input" placeholder="ابحث عن نوع اللوق بالاسم أو المفتاح..." class="w-full pr-12 pl-4 py-3.5 bg-dark-900 border border-white/10 rounded-2xl text-base text-white focus:border-indigo-400 focus:outline-none">
+                        </div>
+                        <div class="flex gap-2 bg-dark-900 p-1.5 rounded-2xl border border-white/10 text-sm">
+                            <button class="logs-filter-btn active px-4 py-2 rounded-xl font-bold transition" data-cat="all">الكل</button>
+                            <button class="logs-filter-btn px-4 py-2 rounded-xl text-slate-400 hover:text-white transition font-bold" data-cat="admin">الإدارية</button>
+                            <button class="logs-filter-btn px-4 py-2 rounded-xl text-slate-400 hover:text-white transition font-bold" data-cat="security">الحماية والأمان</button>
+                            <button class="logs-filter-btn px-4 py-2 rounded-xl text-slate-400 hover:text-white transition font-bold" data-cat="events">أحداث السيرفر</button>
+                        </div>
+                    </div>
+
+                    <!-- Logs Cards Grid -->
+                    <div id="logs-grid-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+                </div>
+
+                <!-- ══════════════════════════════════════════════════════════
+                     5. PERMISSIONS HUB TAB
+                     ══════════════════════════════════════════════════════════ -->
+                <div id="tab-permissions" class="tab-content hidden space-y-8">
+                    <!-- Top Bar -->
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-dark-900/80 p-6 rounded-3xl border border-white/10">
+                        <div>
+                            <h3 class="text-2xl font-black text-white flex items-center gap-3">
+                                <i class="fa-solid fa-key text-rose-400"></i>
+                                <span>مركز الصلاحيات الشامل (Permissions Hub)</span>
+                            </h3>
+                            <p class="text-base text-slate-300 mt-1 font-medium">تحديد الرتب المصرحة لكل أمر ونظام إداري بدقة 100% وفق الكود الفعلي للبوت</p>
+                        </div>
+                        <div class="flex items-center gap-3 flex-wrap">
+                            <button id="reset-permissions-btn" class="px-5 py-3 bg-dark-850 hover:bg-rose-500/20 text-rose-400 border border-rose-500/30 font-bold rounded-2xl text-sm transition flex items-center gap-2">
+                                <i class="fa-solid fa-rotate-left"></i>
+                                <span>استعادة الافتراضي</span>
+                            </button>
+                            <button id="save-permissions-btn" class="px-6 py-3 bg-gradient-to-r from-rose-500 to-rose-600 hover:from-rose-400 hover:to-rose-500 text-white font-black rounded-2xl text-sm transition flex items-center gap-2 shadow-lg shadow-rose-500/30">
+                                <i class="fa-solid fa-floppy-disk"></i>
+                                <span>حفظ جميع الصلاحيات</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Permissions Cards Grid -->
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+
+                        <!-- 1. /manage_admin Permissions Card -->
+                        <div class="glass-card p-7 rounded-3xl border border-blue-500/30 bg-blue-950/15 space-y-5">
+                            <div class="flex items-center justify-between border-b border-white/10 pb-4">
+                                <div>
+                                    <h4 class="font-black text-lg text-blue-300 flex items-center gap-2.5">
+                                        <i class="fa-solid fa-users-gear text-blue-400"></i>
+                                        <span>صلاحيات أمر إدارة الإدارة (<span dir="ltr">/manage_admin</span>)</span>
+                                    </h4>
+                                    <p class="text-sm text-slate-300 mt-1">الرتب المصرح لها بترقية وتنزيل وفصل وتعديل نقاط الإداريين الأقل منها</p>
+                                </div>
+                                <span id="manageadmin-count" class="text-sm bg-blue-500/20 text-blue-300 px-3 py-1 rounded-full font-bold">0 رتبة</span>
+                            </div>
+
+                            <div class="space-y-3">
+                                <label class="block text-sm font-bold text-slate-200">إضافة رتبة مصرحة:</label>
+                                <div class="flex gap-3">
+                                    <div id="manageadmin-role-select-container" class="flex-1"></div>
+                                    <button id="manageadmin-add-role-btn" class="px-5 py-3 bg-blue-600 hover:bg-blue-500 text-white rounded-2xl text-sm font-bold transition flex items-center gap-2 shadow-md">
+                                        <i class="fa-solid fa-plus"></i> إضافة
+                                    </button>
+                                </div>
+                                <div id="manageadmin-roles-list" class="flex flex-wrap gap-2 max-h-40 overflow-y-auto custom-scrollbar p-2 bg-dark-900/60 rounded-2xl border border-white/5"></div>
+                            </div>
+
+                            <!-- Manage Admin Rules -->
+                            <div class="pt-4 border-t border-white/10 space-y-3">
+                                <label class="flex items-center justify-between p-3.5 bg-dark-850 rounded-2xl border border-white/10 cursor-pointer">
+                                    <div>
+                                        <p class="text-sm font-bold text-white">اشتراط رتبة أعلى (Require Higher Rank)</p>
+                                        <p class="text-xs text-slate-400 mt-0.5">لا يمكن للإداري إدارة من هو بنفس رتبته أو أعلى منه</p>
+                                    </div>
+                                    <input type="checkbox" id="manageadmin-req-higher" checked class="w-5 h-5 rounded text-blue-600">
+                                </label>
+                                <label class="flex items-center justify-between p-3.5 bg-dark-850 rounded-2xl border border-white/10 cursor-pointer">
+                                    <div>
+                                        <p class="text-sm font-bold text-white">السماح بإدارة نفس الرتبة (Allow Same Rank)</p>
+                                        <p class="text-xs text-slate-400 mt-0.5">السماح للإداريين بإدارة وتعديل زملاء نفس الرتبة</p>
+                                    </div>
+                                    <input type="checkbox" id="manageadmin-allow-same" class="w-5 h-5 rounded text-blue-600">
+                                </label>
+                                <label class="flex items-center justify-between p-3.5 bg-dark-850 rounded-2xl border border-white/10 cursor-pointer">
+                                    <div>
+                                        <p class="text-sm font-bold text-white">إرسال تنبيه في الخاص (Auto DM)</p>
+                                        <p class="text-xs text-slate-400 mt-0.5">إشعار الإداري تلقائياً عند ترقيته أو تنزيله أو فصله</p>
+                                    </div>
+                                    <input type="checkbox" id="manageadmin-auto-dm" checked class="w-5 h-5 rounded text-blue-600">
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- 2. Staff Requests Permissions Card -->
+                        <div class="glass-card p-7 rounded-3xl border border-emerald-500/30 bg-emerald-950/15 space-y-5">
+                            <div class="flex items-center justify-between border-b border-white/10 pb-4">
+                                <div>
+                                    <h4 class="font-black text-lg text-emerald-300 flex items-center gap-2.5">
+                                        <i class="fa-solid fa-umbrella-beach text-emerald-400"></i>
+                                        <span>صلاحيات قبول الإجازات والاستقالات (<span dir="ltr">Staff Requests</span>)</span>
+                                    </h4>
+                                    <p class="text-sm text-slate-300 mt-1">الرتب المخولة بقبول ورفض الإجازات والاستقالات وإشعار HR تلقائياً</p>
+                                </div>
+                                <span id="requests-count" class="text-sm bg-emerald-500/20 text-emerald-300 px-3 py-1 rounded-full font-bold">0 رتبة</span>
+                            </div>
+
+                            <div class="space-y-3">
+                                <label class="block text-sm font-bold text-slate-200">إضافة رتبة معتمدة لقبول الإجازات:</label>
+                                <div class="flex gap-3">
+                                    <div id="requests-role-select-container" class="flex-1"></div>
+                                    <button id="requests-add-role-btn" class="px-5 py-3 bg-emerald-600 hover:bg-emerald-500 text-white rounded-2xl text-sm font-bold transition flex items-center gap-2 shadow-md">
+                                        <i class="fa-solid fa-plus"></i> إضافة
+                                    </button>
+                                </div>
+                                <div id="requests-roles-list" class="flex flex-wrap gap-2 max-h-40 overflow-y-auto custom-scrollbar p-2 bg-dark-900/60 rounded-2xl border border-white/5"></div>
+                            </div>
+
+                            <div class="pt-4 border-t border-white/10 space-y-3">
+                                <label class="flex items-center justify-between p-3.5 bg-dark-850 rounded-2xl border border-white/10 cursor-pointer">
+                                    <div>
+                                        <p class="text-sm font-bold text-white">إشعار الموارد البشرية تلقائياً (Auto HR Notify)</p>
+                                        <p class="text-xs text-slate-400 mt-0.5">إرسال إشعار فوري لمسؤولي HR عند قبول أو رفض الإجازة</p>
+                                    </div>
+                                    <input type="checkbox" id="requests-auto-hr" checked class="w-5 h-5 rounded text-emerald-600">
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- 3. /hire & Applications Permissions Card -->
+                        <div class="glass-card p-7 rounded-3xl border border-violet-500/30 bg-violet-950/15 space-y-5">
+                            <div class="flex items-center justify-between border-b border-white/10 pb-4">
+                                <div>
+                                    <h4 class="font-black text-lg text-violet-300 flex items-center gap-2.5">
+                                        <i class="fa-solid fa-user-plus text-violet-400"></i>
+                                        <span>صلاحيات التعيين والتوظيف (<span dir="ltr">/hire</span> & Applications)</span>
+                                    </h4>
+                                    <p class="text-sm text-slate-300 mt-1">من يمكنه تعيين إداري جديد وتحديد الرتب الممنوحة والمسحوبة تلقائياً</p>
+                                </div>
+                                <span id="hire-count" class="text-sm bg-violet-500/20 text-violet-300 px-3 py-1 rounded-full font-bold">0 رتبة</span>
+                            </div>
+
+                            <div class="space-y-3">
+                                <label class="block text-sm font-bold text-slate-200">الرتب المصرح لها باستخدام أمر <span dir="ltr">/hire</span>:</label>
+                                <div class="flex gap-3">
+                                    <div id="hire-role-select-container" class="flex-1"></div>
+                                    <button id="hire-add-role-btn" class="px-5 py-3 bg-violet-600 hover:bg-violet-500 text-white rounded-2xl text-sm font-bold transition flex items-center gap-2 shadow-md">
+                                        <i class="fa-solid fa-plus"></i> إضافة
+                                    </button>
+                                </div>
+                                <div id="hire-roles-list" class="flex flex-wrap gap-2 max-h-32 overflow-y-auto custom-scrollbar p-2 bg-dark-900/60 rounded-2xl border border-white/5"></div>
+                            </div>
+
+                            <!-- Application Review Roles -->
+                            <div class="pt-3 border-t border-white/10 space-y-3">
+                                <label class="block text-sm font-bold text-slate-200">رتب مراجعة وفرز الطلبات (Review Roles):</label>
+                                <div class="flex gap-3">
+                                    <div id="hire-review-role-select-container" class="flex-1"></div>
+                                    <button id="hire-add-review-role-btn" class="px-5 py-3 bg-violet-600 hover:bg-violet-500 text-white rounded-2xl text-sm font-bold transition flex items-center gap-2 shadow-md">
+                                        <i class="fa-solid fa-plus"></i> إضافة
+                                    </button>
+                                </div>
+                                <div id="hire-review-roles-list" class="flex flex-wrap gap-2 max-h-32 overflow-y-auto custom-scrollbar p-2 bg-dark-900/60 rounded-2xl border border-white/5"></div>
+                            </div>
+
+                            <!-- Hire Role Selectors -->
+                            <div class="pt-4 border-t border-white/10 space-y-4 text-sm">
+                                <div>
+                                    <label class="block text-slate-200 font-bold mb-1.5">رتبة إداري تحت التجربة (Trial Staff Role):</label>
+                                    <div id="hire-trial-role-container"></div>
+                                </div>
+                                <div>
+                                    <label class="block text-slate-200 font-bold mb-1.5">رتبة انتظار المقابلة المسحوبة (Interview Waiting Role):</label>
+                                    <div id="hire-waiting-role-container"></div>
+                                </div>
+                                <div>
+                                    <label class="block text-slate-200 font-bold mb-1.5">رتبة غير المقبول (Rejected Applicant Role):</label>
+                                    <div id="hire-rejected-role-container"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 4. Pardon & Sensitive Commands Permissions Card -->
+                        <div class="glass-card p-7 rounded-3xl border border-amber-500/30 bg-amber-950/15 space-y-5">
+                            <div class="flex items-center justify-between border-b border-white/10 pb-4">
+                                <div>
+                                    <h4 class="font-black text-lg text-amber-300 flex items-center gap-2.5">
+                                        <i class="fa-solid fa-scale-balanced text-amber-400"></i>
+                                        <span>صلاحيات العفو وفك العقوبات (<span dir="ltr">Pardons & Moderation</span>)</span>
+                                    </h4>
+                                    <p class="text-sm text-slate-300 mt-1">تحديد الرتب المخولة بفك الحظر، مسح الإنذارات، وإعادة التفعيل</p>
+                                </div>
+                            </div>
+
+                            <!-- Unban Roles Multi-Select -->
+                            <div class="space-y-3">
+                                <label class="block text-sm font-bold text-slate-200">صلاحية فك الحظر (<span dir="ltr">/unban_user</span>):</label>
+                                <div class="flex gap-3">
+                                    <div id="pardon-unban-role-container" class="flex-1"></div>
+                                    <button id="pardon-unban-add-btn" class="px-5 py-3 bg-amber-600 hover:bg-amber-500 text-white rounded-2xl text-sm font-bold transition flex items-center gap-2 shadow-md">
+                                        <i class="fa-solid fa-plus"></i> إضافة
+                                    </button>
+                                </div>
+                                <div id="pardon-unban-roles-list" class="flex flex-wrap gap-2 max-h-28 overflow-y-auto custom-scrollbar p-2 bg-dark-900/60 rounded-2xl border border-white/5"></div>
+                            </div>
+
+                            <!-- Unwarn Roles Multi-Select -->
+                            <div class="pt-3 border-t border-white/10 space-y-3">
+                                <label class="block text-sm font-bold text-slate-200">صلاحية مسح الإنذارات (<span dir="ltr">/clear_warns</span> & <span dir="ltr">/unwarn</span>):</label>
+                                <div class="flex gap-3">
+                                    <div id="pardon-unwarn-role-container" class="flex-1"></div>
+                                    <button id="pardon-unwarn-add-btn" class="px-5 py-3 bg-amber-600 hover:bg-amber-500 text-white rounded-2xl text-sm font-bold transition flex items-center gap-2 shadow-md">
+                                        <i class="fa-solid fa-plus"></i> إضافة
+                                    </button>
+                                </div>
+                                <div id="pardon-unwarn-roles-list" class="flex flex-wrap gap-2 max-h-28 overflow-y-auto custom-scrollbar p-2 bg-dark-900/60 rounded-2xl border border-white/5"></div>
+                            </div>
+
+                            <!-- Reactivate Roles Multi-Select -->
+                            <div class="pt-3 border-t border-white/10 space-y-3">
+                                <label class="block text-sm font-bold text-slate-200">صلاحية إعادة التفعيل (<span dir="ltr">/reactivate</span>):</label>
+                                <div class="flex gap-3">
+                                    <div id="pardon-reactivate-role-container" class="flex-1"></div>
+                                    <button id="pardon-reactivate-add-btn" class="px-5 py-3 bg-amber-600 hover:bg-amber-500 text-white rounded-2xl text-sm font-bold transition flex items-center gap-2 shadow-md">
+                                        <i class="fa-solid fa-plus"></i> إضافة
+                                    </button>
+                                </div>
+                                <div id="pardon-reactivate-roles-list" class="flex flex-wrap gap-2 max-h-28 overflow-y-auto custom-scrollbar p-2 bg-dark-900/60 rounded-2xl border border-white/5"></div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- 5. All 33 Bot Command Permissions Matrix Card -->
+                    <div class="glass-card p-8 rounded-3xl border border-white/10 space-y-6">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-4">
+                            <div>
+                                <h4 class="font-black text-xl text-white flex items-center gap-3">
+                                    <i class="fa-solid fa-terminal text-emerald-400"></i>
+                                    <span>مصفوفة صلاحيات أوامر البوت الـ 33 (Command Permissions Matrix)</span>
+                                </h4>
+                                <p class="text-base text-slate-300 mt-1">التحكم الدقيق في تفعيل/تعطيل كل أمر وتعيين الرتب المسموح لها باستخدامه مباشرة</p>
+                            </div>
+                            <div class="relative w-full sm:w-80">
+                                <i class="fa-solid fa-magnifying-glass absolute right-4 top-4 text-base text-slate-400"></i>
+                                <input type="text" id="cmd-search-input" placeholder="ابحث عن أمر..." class="w-full pr-12 pl-4 py-3 bg-dark-850 border border-white/10 rounded-2xl text-base text-white">
+                            </div>
+                        </div>
+
+                        <div id="commands-matrix-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-h-[600px] overflow-y-auto custom-scrollbar p-2"></div>
+                    </div>
+                </div>
+
+                <!-- ══════════════════════════════════════════════════════════
+                     6. BOT SYSTEMS TAB (21 SYSTEMS)
+                     ══════════════════════════════════════════════════════════ -->
+                <div id="tab-systems" class="tab-content hidden space-y-8">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-dark-900/80 p-6 rounded-3xl border border-white/10">
+                        <div>
+                            <h3 class="text-2xl font-black text-white flex items-center gap-3">
+                                <i class="fa-solid fa-cubes text-cyan-400"></i>
+                                <span>مركز أنظمة البوت الـ 21 (Bot Systems Hub)</span>
+                            </h3>
+                            <p class="text-base text-slate-300 mt-1 font-medium">التحكم اللحظي بحالة تفعيل أو تعطيل كل نظام بشكل حي ودائم مع التخزين المحلي الآمن</p>
+                        </div>
+                        <button id="reset-systems-btn" class="px-5 py-3 bg-dark-850 hover:bg-rose-500/20 text-rose-400 border border-rose-500/30 font-bold rounded-2xl text-sm transition flex items-center gap-2">
+                            <i class="fa-solid fa-rotate-left"></i>
+                            <span>استعادة الافتراضي للأنظمة</span>
+                        </button>
+                    </div>
+
+                    <div id="systems-grid-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+                </div>
+
+                <!-- ══════════════════════════════════════════════════════════
+                     7. TICKETS & SUPPORT TAB (17 DEPARTMENTS)
+                     ══════════════════════════════════════════════════════════ -->
+                <div id="tab-tickets" class="tab-content hidden space-y-8">
+                    <!-- Header -->
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-dark-900/80 p-6 rounded-3xl border border-white/10">
+                        <div>
+                            <h3 class="text-2xl font-black text-white flex items-center gap-3">
+                                <i class="fa-solid fa-ticket text-amber-400"></i>
+                                <span>نظام التذاكر ومنشنات الأقسام الـ 17 (Tickets & Mentions)</span>
+                            </h3>
+                            <p class="text-base text-slate-300 mt-1 font-medium">تحديد الرتبة الممنشنة لكل نوع تذكرة، روم الكاتيجوري، وصلاحيات الاستلام والإغلاق</p>
+                        </div>
+                        <div class="flex items-center gap-3 flex-wrap">
+                            <button id="reset-tickets-btn" class="px-5 py-3 bg-dark-850 hover:bg-rose-500/20 text-rose-400 border border-rose-500/30 font-bold rounded-2xl text-sm transition flex items-center gap-2">
+                                <i class="fa-solid fa-rotate-left"></i>
+                                <span>استعادة الافتراضي</span>
+                            </button>
+                            <button id="save-tickets-btn" class="px-6 py-3 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-dark-950 font-black rounded-2xl text-sm transition flex items-center gap-2 shadow-lg shadow-amber-500/30">
+                                <i class="fa-solid fa-floppy-disk"></i>
+                                <span>حفظ إعدادات التذاكر</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- General Ticket Settings & Embed Texts -->
+                    <div class="glass-card p-8 rounded-3xl border border-white/10 space-y-6">
+                        <h4 class="font-black text-lg text-amber-300 flex items-center gap-3 border-b border-white/10 pb-3">
+                            <i class="fa-solid fa-sliders text-amber-400"></i>
+                            <span>الإعدادات والمنشنات العامة ونصوص لوحة التذاكر</span>
+                        </h4>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 text-sm">
+                            <div>
+                                <label class="block text-slate-200 font-bold mb-2">بادئة المنشن العام (Prefix):</label>
+                                <input type="text" id="tickets-prefix" dir="ltr" value="@everyone" class="w-full px-4 py-3 bg-dark-850 border border-white/10 rounded-2xl text-white font-mono">
+                            </div>
+                            <div>
+                                <label class="block text-slate-200 font-bold mb-2">رتبة الدعم الفني العام (Support):</label>
+                                <div id="tickets-support-role-container"></div>
+                            </div>
+                            <div>
+                                <label class="block text-slate-200 font-bold mb-2">رتبة الإدارة العليا (High Staff):</label>
+                                <div id="tickets-highstaff-role-container"></div>
+                            </div>
+                            <div>
+                                <label class="block text-slate-200 font-bold mb-2">رتبة مسؤول الإدارة (Staff Manager):</label>
+                                <div id="tickets-manager-role-container"></div>
+                            </div>
+                        </div>
+
+                        <!-- Ticket Panel Embed Customizer -->
+                        <div class="pt-4 border-t border-white/10 space-y-4 text-sm">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block text-slate-200 font-bold mb-2">عنوان لوحة التذاكر (Panel Title):</label>
+                                    <input type="text" id="tickets-panel-title" class="w-full px-4 py-3 bg-dark-850 border border-white/10 rounded-2xl text-white">
+                                </div>
+                                <div>
+                                    <label class="block text-slate-200 font-bold mb-2">نص الفوتر (Footer Text):</label>
+                                    <input type="text" id="tickets-panel-footer" class="w-full px-4 py-3 bg-dark-850 border border-white/10 rounded-2xl text-white">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-slate-200 font-bold mb-2">وصف وقوانين فتح التذاكر (Description):</label>
+                                <textarea id="tickets-panel-desc" rows="3" class="w-full px-4 py-3 bg-dark-850 border border-white/10 rounded-2xl text-white custom-scrollbar text-base"></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Ticket Departments Filter -->
+                    <div class="flex items-center gap-4">
+                        <div class="relative flex-1">
+                            <i class="fa-solid fa-magnifying-glass absolute right-4 top-4 text-base text-slate-400"></i>
+                            <input type="text" id="ticket-dept-search" placeholder="ابحث عن قسم التذكرة بالاسم أو المفتاح..." class="w-full pr-12 pl-4 py-3.5 bg-dark-900 border border-white/10 rounded-2xl text-base text-white focus:border-amber-400 focus:outline-none">
+                        </div>
+                        <span id="ticket-depts-count-badge" class="px-5 py-3.5 bg-dark-900 border border-white/10 rounded-2xl text-base text-amber-400 font-mono font-black">17 قسم</span>
+                    </div>
+
+                    <!-- 17 Ticket Departments Grid -->
+                    <div id="ticket-departments-container" class="grid grid-cols-1 lg:grid-cols-2 gap-6"></div>
+                </div>
+
+                <!-- ══════════════════════════════════════════════════════════
+                     8. PROTECTION & SECURITY TAB
+                     ══════════════════════════════════════════════════════════ -->
+                <div id="tab-protection" class="tab-content hidden space-y-8">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-dark-900/80 p-6 rounded-3xl border border-white/10">
+                        <div>
+                            <h3 class="text-2xl font-black text-white flex items-center gap-3">
+                                <i class="fa-solid fa-shield-virus text-rose-400"></i>
+                                <span>إعدادات الحماية والأمان ومنع السبام</span>
+                            </h3>
+                            <p class="text-base text-slate-300 mt-1 font-medium">ضبط الحظر التلقائي للروابط، منع السبام، ورتبة الميوت</p>
+                        </div>
+                        <button id="save-protection-btn" class="px-6 py-3 bg-gradient-to-r from-rose-500 to-rose-600 hover:from-rose-400 hover:to-rose-500 text-white font-black rounded-2xl text-sm transition shadow-lg shadow-rose-500/30">
+                            <i class="fa-solid fa-floppy-disk"></i>
+                            <span>حفظ إعدادات الحماية</span>
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                        <div class="glass-card p-8 rounded-3xl border border-white/10 space-y-5">
+                            <h4 class="font-black text-lg pb-3 border-b border-white/10 flex items-center gap-2.5 text-rose-400">
+                                <i class="fa-solid fa-ban"></i>
+                                <span>مكافحة السبام والتكرار (Anti-Spam)</span>
+                            </h4>
+                            <div class="space-y-4 text-sm">
+                                <div>
+                                    <label class="block text-slate-200 font-bold mb-1.5">حد الرسائل المسموحة:</label>
+                                    <input type="number" id="prot-spam-threshold" min="2" max="20" value="5" class="w-full px-4 py-3 bg-dark-850 border border-white/10 rounded-2xl text-white">
+                                </div>
+                                <div>
+                                    <label class="block text-slate-200 font-bold mb-1.5">الفترة الزمنية للرصد (بالثواني):</label>
+                                    <input type="number" id="prot-spam-interval" min="1" max="60" value="5" class="w-full px-4 py-3 bg-dark-850 border border-white/10 rounded-2xl text-white">
+                                </div>
+                                <div>
+                                    <label class="block text-slate-200 font-bold mb-1.5">مدة الميوت التلقائي (بالدقائق):</label>
+                                    <input type="number" id="prot-spam-mutedur" min="1" max="1440" value="15" class="w-full px-4 py-3 bg-dark-850 border border-white/10 rounded-2xl text-white">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="glass-card p-8 rounded-3xl border border-white/10 space-y-5">
+                            <h4 class="font-black text-lg pb-3 border-b border-white/10 flex items-center gap-2.5 text-purple-400">
+                                <i class="fa-solid fa-microphone-slash"></i>
+                                <span>الميوت التلقائي وروم المخالفات</span>
+                            </h4>
+                            <div class="space-y-4 text-sm">
+                                <div>
+                                    <label class="block text-slate-200 font-bold mb-1.5">رتبة الميوت المخصصة (Mute Role):</label>
+                                    <div id="prot-mute-role-container"></div>
+                                </div>
+                                <div>
+                                    <label class="block text-slate-200 font-bold mb-1.5">روم لوق الحماية والمخالفات:</label>
+                                    <div id="prot-log-channel-container"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ══════════════════════════════════════════════════════════
+                     9. VOICE & QUEUE TAB
+                     ══════════════════════════════════════════════════════════ -->
+                <div id="tab-voice" class="tab-content hidden space-y-8">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-dark-900/80 p-6 rounded-3xl border border-white/10">
+                        <div>
+                            <h3 class="text-2xl font-black text-white flex items-center gap-3">
+                                <i class="fa-solid fa-microphone-lines text-sky-400"></i>
+                                <span>إعدادات الصوتيات وطابور الانتظار (Voice Hub)</span>
+                            </h3>
+                            <p class="text-base text-slate-300 mt-1 font-medium">ضبط قنوات انتظار الدعم الصوتي، لوحة التحكم، ورصد التواجد لكافة الرومات</p>
+                        </div>
+                        <button id="save-voice-btn" class="px-6 py-3 bg-gradient-to-r from-sky-500 to-sky-600 hover:from-sky-400 hover:to-sky-500 text-white font-black rounded-2xl text-sm transition shadow-lg shadow-sky-500/30">
+                            <i class="fa-solid fa-floppy-disk"></i>
+                            <span>حفظ إعدادات الصوت</span>
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                        <div class="glass-card p-8 rounded-3xl border border-white/10 space-y-6 text-sm">
+                            <h4 class="font-black text-xl pb-3 border-b border-white/10 flex items-center gap-3 text-sky-400">
+                                <i class="fa-solid fa-people-group"></i>
+                                <span>طابور ورومات الدعم الصوتي (Voice Queue & Rooms)</span>
+                            </h4>
+                            <div>
+                                <label class="block text-base font-bold text-slate-200 mb-2">روم انتظار الدعم الصوتي (Waiting Room):</label>
+                                <div id="voice-waiting-vc-container"></div>
+                            </div>
+                            <div>
+                                <label class="block text-base font-bold text-slate-200 mb-2 flex items-center justify-between">
+                                    <span>رومات الدعم الصوتي الفعالة (Support Voice Rooms):</span>
+                                    <span id="voice-support-rooms-count" class="text-xs px-3 py-1 rounded-full bg-sky-500/20 text-sky-300 font-mono font-bold">10 رومات</span>
+                                </label>
+                                <div class="space-y-3 bg-dark-900/90 p-4 rounded-2xl border border-white/10">
+                                    <div class="flex gap-3">
+                                        <div id="voice-add-support-room-select" class="flex-1"></div>
+                                        <button id="voice-add-support-room-btn" class="px-5 py-3 bg-sky-600 hover:bg-sky-500 text-white font-bold rounded-2xl text-sm transition flex items-center gap-1.5 shadow-md">
+                                            <i class="fa-solid fa-plus"></i> إضافة
+                                        </button>
+                                    </div>
+                                    <div id="voice-support-rooms-badges" class="flex flex-wrap gap-2.5 pt-2 max-h-52 overflow-y-auto custom-scrollbar"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-base font-bold text-slate-200 mb-2">روم نشر لوحة الدعم الفني:</label>
+                                <div id="voice-panel-ch-container"></div>
+                            </div>
+                            <div>
+                                <label class="block text-base font-bold text-slate-200 mb-2">روم لوق طابور الدعم:</label>
+                                <div id="voice-log-ch-container"></div>
+                            </div>
+                        </div>
+
+                        <div class="glass-card p-8 rounded-3xl border border-white/10 space-y-6 text-sm">
+                            <h4 class="font-black text-xl pb-3 border-b border-white/10 flex items-center gap-3 text-indigo-400">
+                                <i class="fa-solid fa-bullhorn"></i>
+                                <span>نظام الاستدعاء والتواجد ورومات النداء</span>
+                            </h4>
+                            <div>
+                                <label class="block text-base font-bold text-slate-200 mb-2 flex items-center justify-between">
+                                    <span>رومات الاستدعاء والنداء (Callup Rooms):</span>
+                                    <span id="voice-callup-rooms-count" class="text-xs px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 font-mono font-bold">3 رومات</span>
+                                </label>
+                                <div class="space-y-3 bg-dark-900/90 p-4 rounded-2xl border border-white/10">
+                                    <div class="flex gap-3">
+                                        <div id="voice-add-callup-room-select" class="flex-1"></div>
+                                        <button id="voice-add-callup-room-btn" class="px-5 py-3 bg-indigo-600 hover:bg-indigo-500 text-white font-bold rounded-2xl text-sm transition flex items-center gap-1.5 shadow-md">
+                                            <i class="fa-solid fa-plus"></i> إضافة
+                                        </button>
+                                    </div>
+                                    <div id="voice-callup-rooms-badges" class="flex flex-wrap gap-2.5 pt-2 max-h-44 overflow-y-auto custom-scrollbar"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-base font-bold text-slate-200 mb-2">رتبة المستدعين للإدارة (Callup Role):</label>
+                                <div id="voice-callup-role-container"></div>
+                            </div>
+                            <div>
+                                <label class="block text-base font-bold text-slate-200 mb-2">قناة لوق الاستدعاء والتواجد:</label>
+                                <div id="voice-presence-log-container"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ══════════════════════════════════════════════════════════
+                     10. ONBOARDING & WELCOME TAB
+                     ══════════════════════════════════════════════════════════ -->
+                <div id="tab-onboarding" class="tab-content hidden space-y-8">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-dark-900/80 p-6 rounded-3xl border border-white/10">
+                        <div>
+                            <h3 class="text-2xl font-black text-white flex items-center gap-3">
+                                <i class="fa-solid fa-door-open text-emerald-400"></i>
+                                <span>التقديمات والتفعيل ونظام الترحيب</span>
+                            </h3>
+                            <p class="text-base text-slate-300 mt-1 font-medium">ضبط قنوات التقديم، الترحيب بالأعضاء، الرتب التلقائية، وبانر الصور</p>
+                        </div>
+                        <button id="save-onboarding-btn" class="px-6 py-3 bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-400 hover:to-emerald-500 text-white font-black rounded-2xl text-sm transition shadow-lg shadow-emerald-500/30">
+                            <i class="fa-solid fa-floppy-disk"></i>
+                            <span>حفظ الإعدادات</span>
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 text-sm">
+                        <div class="glass-card p-8 rounded-3xl border border-white/10 space-y-5">
+                            <h4 class="font-black text-lg pb-3 border-b border-white/10 flex items-center gap-2.5 text-violet-400">
+                                <i class="fa-solid fa-file-signature"></i>
+                                <span>قنوات التقديم على الإدارة</span>
+                            </h4>
+                            <div>
+                                <label class="block text-slate-200 font-bold mb-1.5">قناة نشر نموذج التقديم:</label>
+                                <div id="app-channel-container"></div>
+                            </div>
+                            <div>
+                                <label class="block text-slate-200 font-bold mb-1.5">قناة مراجعة الطلبات للإدارة:</label>
+                                <div id="app-review-channel-container"></div>
+                            </div>
+                        </div>
+
+                        <!-- Welcome System Card -->
+                        <div class="glass-card p-8 rounded-3xl border border-white/10 space-y-5">
+                            <h4 class="font-black text-lg pb-3 border-b border-white/10 flex items-center gap-2.5 text-emerald-400">
+                                <i class="fa-solid fa-hand-wave"></i>
+                                <span>نظام الترحيب والرتب التلقائية (Welcome System)</span>
+                            </h4>
+                            <div>
+                                <label class="block text-slate-200 font-bold mb-1.5">قناة إرسال رسائل الترحيب:</label>
+                                <div id="welcome-channel-container"></div>
+                            </div>
+                            <div>
+                                <label class="block text-slate-200 font-bold mb-1.5">الرتبة التلقائية للعضو الجديد (Auto-Role):</label>
+                                <div id="welcome-autorole-container"></div>
+                            </div>
+                            <div>
+                                <label class="block text-slate-200 font-bold mb-1.5">نص رسالة الترحيب:</label>
+                                <textarea id="welcome-message-text" rows="3" class="w-full px-4 py-3 bg-dark-850 border border-white/10 rounded-2xl text-white custom-scrollbar text-base"></textarea>
+                            </div>
+                            <div class="pt-3 border-t border-white/10 space-y-3">
+                                <label class="flex items-center justify-between p-3.5 bg-dark-850 rounded-2xl border border-white/10 cursor-pointer">
+                                    <div>
+                                        <p class="text-sm font-bold text-white">إرسال صورة / بانر الترحيب المصمم</p>
+                                        <p class="text-xs text-slate-400 mt-0.5">توليد بطاقة ترحيب احترافية باسم وصورة العضو</p>
+                                    </div>
+                                    <input type="checkbox" id="welcome-enable-image" checked class="w-5 h-5 rounded text-emerald-600">
+                                </label>
+                                <label class="flex items-center justify-between p-3.5 bg-dark-850 rounded-2xl border border-white/10 cursor-pointer">
+                                    <div>
+                                        <p class="text-sm font-bold text-white">إرسال ترحيب في الخاص (DM Welcome)</p>
+                                        <p class="text-xs text-slate-400 mt-0.5">إرسال رسالة ترحيبية خاصة للعضو الجديد</p>
+                                    </div>
+                                    <input type="checkbox" id="welcome-enable-dm" checked class="w-5 h-5 rounded text-emerald-600">
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ══════════════════════════════════════════════════════════
+                     11. RULES & MODERATION TAB
+                     ══════════════════════════════════════════════════════════ -->
+                <div id="tab-rules" class="tab-content hidden space-y-8">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-dark-900/80 p-6 rounded-3xl border border-white/10">
+                        <div>
+                            <h3 class="text-2xl font-black text-white flex items-center gap-3">
+                                <i class="fa-solid fa-book-bookmark text-yellow-400"></i>
+                                <span>اللوائح والقوانين والباند المؤقت</span>
+                            </h3>
+                            <p class="text-base text-slate-300 mt-1 font-medium">ضبط قناة القوانين، الإعلانات، ونصوص اللوائح والعقوبات</p>
+                        </div>
+                        <button id="save-rules-btn" class="px-6 py-3 bg-gradient-to-r from-yellow-500 to-yellow-600 hover:from-yellow-400 hover:to-yellow-500 text-dark-950 font-black rounded-2xl text-sm transition shadow-lg shadow-yellow-500/30">
+                            <i class="fa-solid fa-floppy-disk"></i>
+                            <span>حفظ الإعدادات</span>
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 text-sm">
+                        <div class="glass-card p-8 rounded-3xl border border-white/10 space-y-5">
+                            <h4 class="font-black text-lg pb-3 border-b border-white/10 flex items-center gap-2.5 text-yellow-400">
+                                <i class="fa-solid fa-scale-unbalanced"></i>
+                                <span>قنوات ونصوص القوانين والإعلانات</span>
+                            </h4>
+                            <div>
+                                <label class="block text-slate-200 font-bold mb-1.5">قناة نشر القوانين (Rules Channel):</label>
+                                <div id="rules-channel-container"></div>
+                            </div>
+                            <div>
+                                <label class="block text-slate-200 font-bold mb-1.5">قناة التعميمات والإعلانات:</label>
+                                <div id="announcements-channel-container"></div>
+                            </div>
+                            <div>
+                                <label class="block text-slate-200 font-bold mb-1.5">عنوان لوحة القوانين (Rules Title):</label>
+                                <input type="text" id="rules-embed-title" class="w-full px-4 py-3 bg-dark-850 border border-white/10 rounded-2xl text-white">
+                            </div>
+                            <div>
+                                <label class="block text-slate-200 font-bold mb-1.5">وصف القوانين (Rules Description):</label>
+                                <textarea id="rules-embed-desc" rows="4" class="w-full px-4 py-3 bg-dark-850 border border-white/10 rounded-2xl text-white custom-scrollbar text-base"></textarea>
+                            </div>
+                        </div>
+
+                        <div class="glass-card p-8 rounded-3xl border border-white/10 space-y-5">
+                            <h4 class="font-black text-lg pb-3 border-b border-white/10 flex items-center gap-2.5 text-rose-400">
+                                <i class="fa-solid fa-gavel"></i>
+                                <span>نظام الباند والعقوبات</span>
+                            </h4>
+                            <div>
+                                <label class="block text-slate-200 font-bold mb-1.5">قناة لوق الباند والعقوبات:</label>
+                                <div id="ban-log-channel-container"></div>
+                            </div>
+                            <div>
+                                <label class="block text-slate-200 font-bold mb-1.5">رتبة المحظورين (Banned Role):</label>
+                                <div id="ban-role-container"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ══════════════════════════════════════════════════════════
+                     12. DEPLOY & BACKUP TAB
+                     ══════════════════════════════════════════════════════════ -->
+                <div id="tab-deploy" class="tab-content hidden space-y-8">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-dark-900/80 p-6 rounded-3xl border border-white/10">
+                        <div>
+                            <h3 class="text-2xl font-black text-white flex items-center gap-3">
+                                <i class="fa-solid fa-rocket text-purple-400"></i>
+                                <span>نشر اللوحات والنسخ الاحتياطي وسجل العمليات</span>
+                            </h3>
+                            <p class="text-base text-slate-300 mt-1 font-medium">إرسال اللوحات التفاعلية في الديسكورد، تصدير قواعد البيانات، ومراجعة سجل التغييرات</p>
+                        </div>
+                    </div>
+
+                    <!-- Action Cards -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-sm">
+                        <div class="glass-card p-7 rounded-3xl border border-white/10 space-y-4">
+                            <h4 class="font-black text-lg text-purple-300 flex items-center gap-2.5">
+                                <i class="fa-solid fa-ticket"></i>
+                                <span>لوحة التذاكر التفاعلية</span>
+                            </h4>
+                            <p class="text-slate-300 text-sm">إرسال لوحة فتح التذاكر وقائمة الاختيارات إلى قناة التذاكر المحددة فوراً.</p>
+                            <button id="deploy-tickets-panel-btn" class="w-full py-3.5 bg-gradient-to-r from-purple-500 to-purple-600 hover:from-purple-400 hover:to-purple-500 text-white font-black rounded-2xl transition flex items-center justify-center gap-2 shadow-lg shadow-purple-500/25">
+                                <i class="fa-solid fa-paper-plane"></i>
+                                <span>نشر لوحة التذاكر</span>
+                            </button>
+                        </div>
+
+                        <div class="glass-card p-7 rounded-3xl border border-white/10 space-y-4">
+                            <h4 class="font-black text-lg text-violet-300 flex items-center gap-2.5">
+                                <i class="fa-solid fa-file-signature"></i>
+                                <span>لوحة التقديم على الإدارة</span>
+                            </h4>
+                            <p class="text-slate-300 text-sm">إرسال لوحة ونموذج التقديم الإلكتروني المعتمد إلى قناة التقديمات.</p>
+                            <button id="deploy-app-panel-btn" class="w-full py-3.5 bg-gradient-to-r from-violet-500 to-violet-600 hover:from-violet-400 hover:to-violet-500 text-white font-black rounded-2xl transition flex items-center justify-center gap-2 shadow-lg shadow-violet-500/25">
+                                <i class="fa-solid fa-paper-plane"></i>
+                                <span>نشر لوحة التقديمات</span>
+                            </button>
+                        </div>
+
+                        <div class="glass-card p-7 rounded-3xl border border-white/10 space-y-4">
+                            <h4 class="font-black text-lg text-emerald-300 flex items-center gap-2.5">
+                                <i class="fa-solid fa-database"></i>
+                                <span>النسخ الاحتياطي الكامل</span>
+                            </h4>
+                            <p class="text-slate-300 text-sm">تنزيل حزمة كاملة لبيانات النقاط والإنذارات وتجاوزات الداشبورد برابط مباشر.</p>
+                            <a href="/api/backup/download" id="download-backup-btn" class="w-full py-3.5 bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-400 hover:to-emerald-500 text-white font-black rounded-2xl transition flex items-center justify-center gap-2 text-center shadow-lg shadow-emerald-500/25">
+                                <i class="fa-solid fa-download"></i>
+                                <span>تحميل النسخة الاحتياطية</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Audit Log Viewer -->
+                    <div class="glass-card p-8 rounded-3xl border border-white/10 space-y-5">
+                        <div class="flex items-center justify-between border-b border-white/10 pb-4">
+                            <h4 class="font-black text-xl text-white flex items-center gap-3">
+                                <i class="fa-solid fa-clock-rotate-left text-cyan-400"></i>
+                                <span>سجل تدقيق عمليات الداشبورد المحلية (Local Audit Log)</span>
+                            </h4>
+                            <button id="reset-all-overrides-btn" class="px-4 py-2 bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/30 font-bold rounded-xl text-sm transition flex items-center gap-2">
+                                <i class="fa-solid fa-trash-can"></i>
+                                <span>إعادة تعيين كافة التجاوزات</span>
+                            </button>
+                        </div>
+
+                        <div class="overflow-x-auto max-h-80 custom-scrollbar">
+                            <table class="w-full text-right text-sm">
+                                <thead class="bg-dark-900/90 text-slate-300 font-bold border-b border-white/10">
+                                    <tr>
+                                        <th class="p-3.5">الوقت</th>
+                                        <th class="p-3.5">المشرف</th>
+                                        <th class="p-3.5">القسم</th>
+                                        <th class="p-3.5">العملية</th>
+                                        <th class="p-3.5">التفاصيل</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="audit-log-table-body" class="divide-y divide-white/10 font-mono text-sm"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════════════
+         MODALS
+         ══════════════════════════════════════════════════════════ -->
+
+    <!-- MODAL: ADD / EDIT RANK -->
+    <div id="rank-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-md hidden">
+        <div class="glass-card w-full max-w-xl p-8 rounded-3xl border border-white/15 space-y-6 text-sm">
+            <div class="flex items-center justify-between border-b border-white/10 pb-4">
+                <h4 id="rank-modal-title" class="font-black text-xl text-white flex items-center gap-3">
+                    <i class="fa-solid fa-plus text-amber-400"></i>
+                    <span>إضافة رتبة جديدة للشجرة الإدارية</span>
+                </h4>
+                <button onclick="closeRankModal()" class="text-slate-400 hover:text-white p-2"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-slate-200 font-bold mb-2">اسم الرتبة والإيموجي:</label>
+                    <input type="text" id="modal-rank-name" placeholder="مثال: Staff | Senior Mod" class="w-full px-4 py-3 bg-dark-850 border border-white/10 rounded-2xl text-white text-base">
+                </div>
+                <div>
+                    <label class="block text-slate-200 font-bold mb-2">رتبة الديسكورد المقابلة (من السيرفر):</label>
+                    <div id="modal-rank-role-container"></div>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-slate-200 font-bold mb-2">النقاط المطلوبة للترقية:</label>
+                        <input type="number" id="modal-rank-points" min="0" value="1000" class="w-full px-4 py-3 bg-dark-850 border border-white/10 rounded-2xl text-white font-mono text-base">
+                    </div>
+                    <div>
+                        <label class="block text-slate-200 font-bold mb-2">الهدف الأسبوعي:</label>
+                        <input type="number" id="modal-rank-target" min="0" value="20" class="w-full px-4 py-3 bg-dark-850 border border-white/10 rounded-2xl text-white font-mono text-base">
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex justify-end gap-3 pt-4 border-t border-white/10">
+                <button onclick="closeRankModal()" class="px-5 py-3 bg-dark-850 hover:bg-white/10 text-slate-300 font-bold rounded-2xl">إلغاء</button>
+                <button id="modal-rank-save-btn" class="px-6 py-3 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-dark-950 font-black rounded-2xl shadow-lg shadow-amber-500/30">حفظ الرتبة في الشجرة</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: VIEW MEMBER / STAFF PROFILE -->
+    <div id="profile-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-md hidden">
+        <div class="glass-card w-full max-w-xl p-8 rounded-3xl border border-white/15 space-y-6 text-sm">
+            <div class="flex items-center justify-between border-b border-white/10 pb-4">
+                <h4 class="font-black text-xl text-white flex items-center gap-3">
+                    <i class="fa-solid fa-id-card text-teal-400"></i>
+                    <span>الملف الشخصي الشامل</span>
+                </h4>
+                <button onclick="closeProfileModal()" class="text-slate-400 hover:text-white p-2"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+
+            <div class="flex items-center gap-5 p-4 bg-dark-850 rounded-2xl border border-white/10">
+                <img id="profile-modal-avatar" src="" class="w-18 h-18 rounded-2xl border-2 border-white/15 shadow-xl flex-shrink-0 object-cover" onerror="this.src='https://cdn.discordapp.com/embed/avatars/0.png'">
+                <div class="min-w-0 flex-1">
+                    <h3 id="profile-modal-name" class="font-black text-white text-lg truncate">--</h3>
+                    <p id="profile-modal-id" class="text-slate-400 text-sm font-mono mt-1">ID: --</p>
+                    <span id="profile-modal-rank" class="inline-block px-3 py-1 mt-2 rounded-xl bg-amber-500/20 text-amber-300 text-xs font-black border border-amber-500/40">--</span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-3 text-center">
+                <div class="p-4 bg-dark-850 rounded-2xl border border-white/10">
+                    <span class="text-xs text-slate-400 block font-bold">النقاط الكلية</span>
+                    <strong id="profile-modal-points" class="text-emerald-400 text-xl font-mono font-black mt-1 block">0</strong>
+                </div>
+                <div class="p-4 bg-dark-850 rounded-2xl border border-white/10">
+                    <span class="text-xs text-slate-400 block font-bold">الهدف الأسبوعي</span>
+                    <strong id="profile-modal-target" class="text-blue-400 text-xl font-mono font-black mt-1 block">0</strong>
+                </div>
+                <div class="p-4 bg-dark-850 rounded-2xl border border-white/10">
+                    <span class="text-xs text-slate-400 block font-bold">الإنذارات</span>
+                    <strong id="profile-modal-strikes" class="text-rose-400 text-xl font-mono font-black mt-1 block">0</strong>
+                </div>
+            </div>
+
+            <div class="space-y-3">
+                <div class="flex items-center justify-between">
+                    <label class="block text-slate-200 font-bold">الرتب الممنوحة في السيرفر:</label>
+                    <span id="profile-modal-roles-count" class="text-xs font-mono font-bold text-teal-300 bg-teal-500/15 px-3 py-1 rounded-full border border-teal-500/30">0 رتبة</span>
+                </div>
+                <div id="profile-modal-roles" class="grid grid-cols-1 gap-2 max-h-56 overflow-y-auto custom-scrollbar p-2 bg-dark-900/80 rounded-2xl border border-white/5"></div>
+            </div>
+
+            <div class="flex justify-end pt-3 border-t border-white/10">
+                <button onclick="closeProfileModal()" class="px-6 py-3 bg-dark-850 hover:bg-white/10 text-slate-200 rounded-2xl font-bold transition">إغلاق الملف</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- REUSABLE CONFIRMATION MODAL -->
+    <div id="confirm-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-md hidden">
+        <div class="glass-card w-full max-w-md p-8 rounded-3xl border border-rose-500/40 text-center space-y-5">
+            <div class="w-16 h-16 rounded-3xl bg-rose-500/20 border-2 border-rose-500/40 flex items-center justify-center mx-auto text-rose-400 text-2xl shadow-xl shadow-rose-500/20">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+            </div>
+            <h4 id="confirm-modal-title" class="font-black text-xl text-white">تأكيد الإجراء</h4>
+            <p id="confirm-modal-desc" class="text-base text-slate-300">هل أنت متأكد من المتابعة؟</p>
+            <div class="flex justify-center gap-4 pt-3">
+                <button id="confirm-cancel-btn" class="px-5 py-3 bg-dark-850 hover:bg-white/10 text-slate-300 rounded-2xl text-sm font-bold">إلغاء</button>
+                <button id="confirm-accept-btn" class="px-6 py-3 bg-rose-600 hover:bg-rose-500 text-white font-black rounded-2xl text-sm shadow-lg shadow-rose-600/30">نعم، متأكد</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION CONTAINER -->
+    <div id="toast-container" class="fixed bottom-8 left-8 z-50 flex flex-col gap-3 pointer-events-none"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+# Dependencies
+node_modules/
+package-lock.json
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+
+# Runtime Data, Logs & Backups
+data/
+logs/
+dashboard-data/
+scratch/
+*.log
+server_structure.txt
+
+# Runtime State Files
+activation_records.json
+active_leaves.json
+audit_state.json
+callup_active.json
+hr_counter.json
+hr_pending.json
+staff_points.json
+staff_strikes.json
+ticket_counter.json
+user_roles.json
+
+# OS & Editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.system_generated/
