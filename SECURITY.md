@@ -1,28 +1,6 @@
-﻿# 🛡️ Security Policy & Protection Standards
+﻿# Security & Privacy Policy
 
-> السياسات الأمنية ومعايير الحماية المطبقة في **Discord RP Suite Bot** لحماية السيرفر والبيانات الحساسة.
-
----
-
-## 🔒 1. إدارة البيانات السرية والمفاتيح (Secrets Management)
-
-- **ملف `.env` فقط:** يجب تخزين `TOKEN`, `CLIENT_ID`, `GUILD_ID`, `OWNER_ID` وأي بيانات حساسة داخل ملف `.env` المحلي حصراً.
-- **تجاهل ملفات البيئة في Git:** ملف `.env` وجميع ملفات البيانات في مجلد `data/` و `logs/` مضافة في `.gitignore` لمنع تسريبها بالخطأ إلى المستودعات العامة.
-- **تجديد التوكن:** في حال الاشتباه في تسريب التوكن، يجب إعادة توليده فوراً عبر [Discord Developer Portal](https://discord.com/developers/applications).
-
----
-
-## 🛡️ 2. نظام مكافحة التخريب (Anti-Nuke & Privilege Escalation)
-
-يحتوي البوت على آليات حماية مدمجة في `antiNukeSystem.js` و `protectionSystem.js`:
-- **مراقبة التعديلات السريعة:** كشف أي عمليات طرد، حظر، حذف رتب أو قنوات تتجاوز المعدل الطبيعي.
-- **الحد من الصلاحيات الإدارية:** تقييد الأوامر الإدارية الخطيرة (`/setup`, `/audit`, `/admin_dashboard`) بالرتب الإدارية العليا فقط والمحددة في ملفات الإعداد.
-- **التسجيل المركزي الفوري:** إرسال سجلات فورية لأي إجراء أمني مشبوه إلى روم السجلات الأمنية (`SECURITY_LOGS`).
-
----
-
-## 👮 3. تسلسل الرتب والصلاحيات (Hierarchy & Permissions)
-
-1. **صلاحية رتبة البوت:** يجب أن تكون رتبة البوت في أعلى قائمة الرتب في إعدادات السيرفر لتتمكن من إعطاء وسحب رتب المتقدمين والإدارة بنجاح.
-2. **عزل الصلاحيات:** لا تُمنح صلاحية `Administrator` إلا للإدارة العليا الموثوقة، وتعتمد أوامر البوت على نظام التحقق من معرفات الرتب (Role IDs) المسجلة في `config/`.
-
+- **Secrets Management:** Store `TOKEN`, `SESSION_SECRET`, `DASHBOARD_PASSWORD`, and database credentials exclusively in `.env` (gitignored).
+- **Dashboard Protection:** Never run the web dashboard in production without setting strong `SESSION_SECRET` and `DASHBOARD_PASSWORD` values in `.env`.
+- **Runtime Data:** Keep `data/`, `logs/`, `dashboard-data/`, and runtime `.json` state files excluded from version control.
+- **Token Compromise:** If a Discord bot token is ever exposed, regenerate it immediately in the Discord Developer Portal.

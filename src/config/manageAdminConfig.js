@@ -1,8 +1,8 @@
 ﻿/**
  * ============================================================
- * [إعدادات قابلة للتعديل السريع | Quick Configuration]
- * - استبدل كل "YOUR_DISCORD_ID" بمعرّف القناة أو الرتبة أو الفئة في سيرفرك.
- * - يمكنك أيضاً ضبط المعرّفات تلقائياً عبر أمر /setup أو لوحة التحكم الويب.
+ * [Quick Configuration]
+ * - Replace every "YOUR_DISCORD_ID" with your server's Channel, Role, or Category ID.
+ * - You can also bind IDs automatically via /setup or the Web Dashboard.
  * ============================================================
  */
 /**
@@ -117,7 +117,7 @@ module.exports = {
     }
   },
   LOGGING: {
-    LOG_CHANNEL_ID: "YOUR_DISCORD_ID", // ضع هنا معرّف القناة المطابقة في سيرفرك (Channel ID)
+    LOG_CHANNEL_ID: "YOUR_DISCORD_ID", // Replace with your Discord Channel ID
     ENABLED: true,
     TEMPLATES: {
       PROMOTE: {

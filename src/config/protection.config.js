@@ -1,8 +1,8 @@
 ﻿/**
  * ============================================================
- * [إعدادات قابلة للتعديل السريع | Quick Configuration]
- * - استبدل كل "YOUR_DISCORD_ID" بمعرّف القناة أو الرتبة أو الفئة في سيرفرك.
- * - يمكنك أيضاً ضبط المعرّفات تلقائياً عبر أمر /setup أو لوحة التحكم الويب.
+ * [Quick Configuration]
+ * - Replace every "YOUR_DISCORD_ID" with your server's Channel, Role, or Category ID.
+ * - You can also bind IDs automatically via /setup or the Web Dashboard.
  * ============================================================
  */
 /**
@@ -42,7 +42,7 @@ module.exports = {
     ],
     WHITELIST_ROLE_ID: null,
     ROLE_LOG_CHANNEL_ID: "YOUR_DISCORD_ID, ",
-    CHANNEL_LOG_CHANNEL_ID: "YOUR_DISCORD_ID", // ضع هنا معرّف القناة المطابقة في سيرفرك (Channel ID)
+    CHANNEL_LOG_CHANNEL_ID: "YOUR_DISCORD_ID", // Replace with your Discord Channel ID
   },
   ANTI_SPAM: {
     THRESHOLD: 5,
@@ -54,8 +54,8 @@ module.exports = {
     DEBUG: true,
     MUTE_ROLE_ID: "YOUR_DISCORD_ID", // Role: Mute Role
     MUTE_DURATION_MINUTES: 15,
-    PROTECTION_LOG_CHANNEL_ID: "YOUR_DISCORD_ID", // ضع هنا معرّف القناة المطابقة في سيرفرك (Channel ID)
-    MUTE_LOG_CHANNEL_ID: "YOUR_DISCORD_ID", // ضع هنا معرّف القناة المطابقة في سيرفرك (Channel ID)
+    PROTECTION_LOG_CHANNEL_ID: "YOUR_DISCORD_ID", // Replace with your Discord Channel ID
+    MUTE_LOG_CHANNEL_ID: "YOUR_DISCORD_ID", // Replace with your Discord Channel ID
     MESSAGES: {
       DOT_SPAM_DM:
         "⚠️ **تنبيه من سيرفر {SERVER_NAME}:**\nيُمنع التنقيط أو إرسال رموز فارغة في الشات العام للحفاظ على نظافة المحادثات. نرجو التزامك بالقوانين.",

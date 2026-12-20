@@ -1,8 +1,8 @@
 ﻿/**
  * ============================================================
- * [إعدادات قابلة للتعديل السريع | Quick Configuration]
- * - استبدل كل "YOUR_DISCORD_ID" بمعرّف القناة أو الرتبة أو الفئة في سيرفرك.
- * - يمكنك أيضاً ضبط المعرّفات تلقائياً عبر أمر /setup أو لوحة التحكم الويب.
+ * [Quick Configuration]
+ * - Replace every "YOUR_DISCORD_ID" with your server's Channel, Role, or Category ID.
+ * - You can also bind IDs automatically via /setup or the Web Dashboard.
  * ============================================================
  */
 /**
@@ -19,24 +19,24 @@ module.exports = {
   },
   VOICE_QUEUE: {
     ENABLED: true,
-    WAITING_VC_ID: "YOUR_DISCORD_ID", // ضع هنا معرّف القناة المطابقة في سيرفرك (Channel ID)
-    READY_VC_ID: "YOUR_DISCORD_ID", // ضع هنا معرّف القناة المطابقة في سيرفرك (Channel ID)
-    DONE_VC_ID: "YOUR_DISCORD_ID", // ضع هنا معرّف القناة المطابقة في سيرفرك (Channel ID)
+    WAITING_VC_ID: "YOUR_DISCORD_ID", // Replace with your Discord Channel ID
+    READY_VC_ID: "YOUR_DISCORD_ID", // Replace with your Discord Channel ID
+    DONE_VC_ID: "YOUR_DISCORD_ID", // Replace with your Discord Channel ID
     SUPPORT_ROOMS: [
-      "YOUR_DISCORD_ID", // ضع هنا معرّف القناة المطابقة في سيرفرك (Channel ID)
-      "YOUR_DISCORD_ID", // ضع هنا معرّف القناة المطابقة في سيرفرك (Channel ID)
-      "YOUR_DISCORD_ID", // ضع هنا معرّف القناة المطابقة في سيرفرك (Channel ID)
-      "YOUR_DISCORD_ID", // ضع هنا معرّف القناة المطابقة في سيرفرك (Channel ID)
-      "YOUR_DISCORD_ID", // ضع هنا معرّف القناة المطابقة في سيرفرك (Channel ID)
-      "YOUR_DISCORD_ID", // ضع هنا معرّف القناة المطابقة في سيرفرك (Channel ID)
-      "YOUR_DISCORD_ID", // ضع هنا معرّف القناة المطابقة في سيرفرك (Channel ID)
-      "YOUR_DISCORD_ID", // ضع هنا معرّف القناة المطابقة في سيرفرك (Channel ID)
-      "YOUR_DISCORD_ID", // ضع هنا معرّف القناة المطابقة في سيرفرك (Channel ID)
-      "YOUR_DISCORD_ID", // ضع هنا معرّف القناة المطابقة في سيرفرك (Channel ID)
+      "YOUR_DISCORD_ID", // Replace with your Discord Channel ID
+      "YOUR_DISCORD_ID", // Replace with your Discord Channel ID
+      "YOUR_DISCORD_ID", // Replace with your Discord Channel ID
+      "YOUR_DISCORD_ID", // Replace with your Discord Channel ID
+      "YOUR_DISCORD_ID", // Replace with your Discord Channel ID
+      "YOUR_DISCORD_ID", // Replace with your Discord Channel ID
+      "YOUR_DISCORD_ID", // Replace with your Discord Channel ID
+      "YOUR_DISCORD_ID", // Replace with your Discord Channel ID
+      "YOUR_DISCORD_ID", // Replace with your Discord Channel ID
+      "YOUR_DISCORD_ID", // Replace with your Discord Channel ID
     ],
-    WAITING_TEXT_CHANNEL_ID: "YOUR_DISCORD_ID", // ضع هنا معرّف القناة المطابقة في سيرفرك (Channel ID)
-    SUPPORT_ALERTS_CHANNEL_ID: "YOUR_DISCORD_ID", // ضع هنا معرّف القناة المطابقة في سيرفرك (Channel ID)
-    RATING_LOG_CHANNEL_ID: "YOUR_DISCORD_ID", // ضع هنا معرّف القناة المطابقة في سيرفرك (Channel ID)
+    WAITING_TEXT_CHANNEL_ID: "YOUR_DISCORD_ID", // Replace with your Discord Channel ID
+    SUPPORT_ALERTS_CHANNEL_ID: "YOUR_DISCORD_ID", // Replace with your Discord Channel ID
+    RATING_LOG_CHANNEL_ID: "YOUR_DISCORD_ID", // Replace with your Discord Channel ID
     SUPPORT_ADMIN_ROLES: [
       "YOUR_DISCORD_ID", // Role: Staff | Management
     ],
@@ -50,7 +50,7 @@ module.exports = {
     WAITING_ALERT: {
       ENABLED: true,
       WAIT_MINUTES: 5,
-      ALERT_CHANNEL_ID: "YOUR_DISCORD_ID", // ضع هنا معرّف القناة المطابقة في سيرفرك (Channel ID)
+      ALERT_CHANNEL_ID: "YOUR_DISCORD_ID", // Replace with your Discord Channel ID
       ALERT_ROLES: [
         "YOUR_DISCORD_ID", // Role: Staff | Support Manager
         "YOUR_DISCORD_ID", // Role: Staff | Assist Support Manager
@@ -74,14 +74,14 @@ module.exports = {
     ENABLED: true,
     CALLUP_ROLE_ID: "YOUR_DISCORD_ID", // Role: Callup Role
     CALLUP_ROOMS: [
-      "YOUR_DISCORD_ID", // ضع هنا معرّف القناة المطابقة في سيرفرك (Channel ID)
-      "YOUR_DISCORD_ID", // ضع هنا معرّف القناة المطابقة في سيرفرك (Channel ID)
-      "YOUR_DISCORD_ID", // ضع هنا معرّف القناة المطابقة في سيرفرك (Channel ID)
+      "YOUR_DISCORD_ID", // Replace with your Discord Channel ID
+      "YOUR_DISCORD_ID", // Replace with your Discord Channel ID
+      "YOUR_DISCORD_ID", // Replace with your Discord Channel ID
     ],
-    CALLUP_WAITING_VC_ID: "YOUR_DISCORD_ID", // ضع هنا معرّف القناة المطابقة في سيرفرك (Channel ID)
-    CALLUP_PANEL_CHANNEL_ID: "YOUR_DISCORD_ID", // ضع هنا معرّف القناة المطابقة في سيرفرك (Channel ID)
-    CALLUP_LOG_CHANNEL_ID: "YOUR_DISCORD_ID", // ضع هنا معرّف القناة المطابقة في سيرفرك (Channel ID)
+    CALLUP_WAITING_VC_ID: "YOUR_DISCORD_ID", // Replace with your Discord Channel ID
+    CALLUP_PANEL_CHANNEL_ID: "YOUR_DISCORD_ID", // Replace with your Discord Channel ID
+    CALLUP_LOG_CHANNEL_ID: "YOUR_DISCORD_ID", // Replace with your Discord Channel ID
     EMBED_COLOR: "#5C623C",
-    STAFF_SUMMON_CHANNEL_ID: "YOUR_DISCORD_ID", // ضع هنا معرّف القناة المطابقة في سيرفرك (Channel ID)
+    STAFF_SUMMON_CHANNEL_ID: "YOUR_DISCORD_ID", // Replace with your Discord Channel ID
   },
 };

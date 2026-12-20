@@ -1,8 +1,8 @@
 ﻿/**
  * ============================================================
- * [إعدادات قابلة للتعديل السريع | Quick Configuration]
- * - استبدل كل "YOUR_DISCORD_ID" بمعرّف القناة أو الرتبة أو الفئة في سيرفرك.
- * - يمكنك أيضاً ضبط المعرّفات تلقائياً عبر أمر /setup أو لوحة التحكم الويب.
+ * [Quick Configuration]
+ * - Replace every "YOUR_DISCORD_ID" with your server's Channel, Role, or Category ID.
+ * - You can also bind IDs automatically via /setup or the Web Dashboard.
  * ============================================================
  */
 /**
@@ -50,9 +50,9 @@ module.exports = {
       },
     },
 
-    APPLICATIONS_CHANNEL_ID: "YOUR_DISCORD_ID", // ضع هنا معرّف القناة المطابقة في سيرفرك (Channel ID)
-    HIGH_STAFF_REVIEW_CHANNEL: "YOUR_DISCORD_ID", // ضع هنا معرّف القناة المطابقة في سيرفرك (Channel ID)
-    APPLICATION_LOG_CHANNEL: "YOUR_DISCORD_ID", // ضع هنا معرّف القناة المطابقة في سيرفرك (Channel ID)
+    APPLICATIONS_CHANNEL_ID: "YOUR_DISCORD_ID", // Replace with your Discord Channel ID
+    HIGH_STAFF_REVIEW_CHANNEL: "YOUR_DISCORD_ID", // Replace with your Discord Channel ID
+    APPLICATION_LOG_CHANNEL: "YOUR_DISCORD_ID", // Replace with your Discord Channel ID
 
     WRITTEN_APPLICATION_LOG: {
       ACCEPT_TITLE: "قبول طلب تقديم إدارة ✅",
@@ -61,21 +61,21 @@ module.exports = {
     },
 
     APPLICATION_LOG_CHANNELS: {
-      MASTER: "YOUR_DISCORD_ID", // ضع هنا معرّف القناة المطابقة في سيرفرك (Channel ID)
-      NEW_APPLICATION: "YOUR_DISCORD_ID", // ضع هنا معرّف القناة المطابقة في سيرفرك (Channel ID)
-      WRITTEN_DECISION: "YOUR_DISCORD_ID", // ضع هنا معرّف القناة المطابقة في سيرفرك (Channel ID)
-      COOLDOWN_CLEAR: "YOUR_DISCORD_ID", // ضع هنا معرّف القناة المطابقة في سيرفرك (Channel ID)
-      VOICE_INTERVIEW: "YOUR_DISCORD_ID", // ضع هنا معرّف القناة المطابقة في سيرفرك (Channel ID)
-      COMMUNITY_STAFF_INTERVIEW: "YOUR_DISCORD_ID", // ضع هنا معرّف القناة المطابقة في سيرفرك (Channel ID)
+      MASTER: "YOUR_DISCORD_ID", // Replace with your Discord Channel ID
+      NEW_APPLICATION: "YOUR_DISCORD_ID", // Replace with your Discord Channel ID
+      WRITTEN_DECISION: "YOUR_DISCORD_ID", // Replace with your Discord Channel ID
+      COOLDOWN_CLEAR: "YOUR_DISCORD_ID", // Replace with your Discord Channel ID
+      VOICE_INTERVIEW: "YOUR_DISCORD_ID", // Replace with your Discord Channel ID
+      COMMUNITY_STAFF_INTERVIEW: "YOUR_DISCORD_ID", // Replace with your Discord Channel ID
     },
 
     WHITELIST_COUNTS_AS_MEMBER_ONLY: true,
 
-    INTERVIEW_WAITING_VC_ID: "YOUR_DISCORD_ID", // ضع هنا معرّف القناة المطابقة في سيرفرك (Channel ID)
+    INTERVIEW_WAITING_VC_ID: "YOUR_DISCORD_ID", // Replace with your Discord Channel ID
     INTERVIEW_ROOMS: [
-      "YOUR_DISCORD_ID", // ضع هنا معرّف القناة المطابقة في سيرفرك (Channel ID)
-      "YOUR_DISCORD_ID", // ضع هنا معرّف القناة المطابقة في سيرفرك (Channel ID)
-      "YOUR_DISCORD_ID", // ضع هنا معرّف القناة المطابقة في سيرفرك (Channel ID)
+      "YOUR_DISCORD_ID", // Replace with your Discord Channel ID
+      "YOUR_DISCORD_ID", // Replace with your Discord Channel ID
+      "YOUR_DISCORD_ID", // Replace with your Discord Channel ID
     ].filter((id) => id !== ""),
 
     INTERVIEW_WAITING_ROLE: "YOUR_DISCORD_ID", // Role: مقبول مبدئيًا بالإدارة
@@ -115,9 +115,9 @@ module.exports = {
     INTERVIEW_VOICE: {
       ENABLED: true,
       INTERVIEW_ROOMS: [
-        "YOUR_DISCORD_ID", // ضع هنا معرّف القناة المطابقة في سيرفرك (Channel ID)
-        "YOUR_DISCORD_ID", // ضع هنا معرّف القناة المطابقة في سيرفرك (Channel ID)
-        "YOUR_DISCORD_ID", // ضع هنا معرّف القناة المطابقة في سيرفرك (Channel ID)
+        "YOUR_DISCORD_ID", // Replace with your Discord Channel ID
+        "YOUR_DISCORD_ID", // Replace with your Discord Channel ID
+        "YOUR_DISCORD_ID", // Replace with your Discord Channel ID
       ],
       REVIEWER_ROLES: [
         "YOUR_DISCORD_ID", // Role: Staff | 𝐒𝐭𝐚𝐟𝐟 𝐌ａｎａ𝐠𝐞𝐫
@@ -128,7 +128,7 @@ module.exports = {
         "YOUR_DISCORD_ID", // Role: Staff | Interview
       ].filter((id) => id !== ""),
       FALLBACK_TEXT_CHANNEL_ID: "",
-      LOG_CHANNEL_ID: "YOUR_DISCORD_ID", // ضع هنا معرّف القناة المطابقة في سيرفرك (Channel ID)
+      LOG_CHANNEL_ID: "YOUR_DISCORD_ID", // Replace with your Discord Channel ID
 
       TRIAL_ROLE_ID: "YOUR_DISCORD_ID", // Role: Staff | Management
       ACTIVE_ROLE_ID: "YOUR_DISCORD_ID", // Role: Staff | Active

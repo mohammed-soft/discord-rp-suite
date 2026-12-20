@@ -1,8 +1,8 @@
 ﻿/**
  * ============================================================
- * [إعدادات قابلة للتعديل السريع | Quick Configuration]
- * - استبدل كل "YOUR_DISCORD_ID" بمعرّف القناة أو الرتبة أو الفئة في سيرفرك.
- * - يمكنك أيضاً ضبط المعرّفات تلقائياً عبر أمر /setup أو لوحة التحكم الويب.
+ * [Quick Configuration]
+ * - Replace every "YOUR_DISCORD_ID" with your server's Channel, Role, or Category ID.
+ * - You can also bind IDs automatically via /setup or the Web Dashboard.
  * ============================================================
  */
 /**
@@ -12,9 +12,9 @@
 
 module.exports = {
   TICKETS: {
-    TICKET_LOG_CHANNEL_ID: "YOUR_DISCORD_ID", // ضع هنا معرّف القناة المطابقة في سيرفرك (Channel ID)
-    TICKET_CLOSE_LOG_CHANNEL_ID: "YOUR_DISCORD_ID", // ضع هنا معرّف القناة المطابقة في سيرفرك (Channel ID)
-    TRANSCRIPT_CHANNEL_ID: "YOUR_DISCORD_ID", // ضع هنا معرّف القناة المطابقة في سيرفرك (Channel ID)
+    TICKET_LOG_CHANNEL_ID: "YOUR_DISCORD_ID", // Replace with your Discord Channel ID
+    TICKET_CLOSE_LOG_CHANNEL_ID: "YOUR_DISCORD_ID", // Replace with your Discord Channel ID
+    TRANSCRIPT_CHANNEL_ID: "YOUR_DISCORD_ID", // Replace with your Discord Channel ID
     SUPPORT_ROLE_ID: "YOUR_DISCORD_ID", // Role: Staff | Support
     EMBED_COLOR: "#5C623C",
     PANEL: {
@@ -151,7 +151,7 @@ module.exports = {
         label: "دعم فني واستفسارات",
         emoji: "🎫",
         description: "طرح استفسارات عامة حول اللعبة",
-        categoryId: "YOUR_DISCORD_ID", // ضع هنا معرّف القناة المطابقة في سيرفرك (Channel ID)
+        categoryId: "YOUR_DISCORD_ID", // Replace with your Discord Channel ID
         supportRoleId: "YOUR_DISCORD_ID", // Role: Staff | Management
         questionnaire:
           "```fix\nاستبيان دعم فني واستفسارات```\n\n🆔 `Your Name - أسمك:`\n📄 `Question - سؤالك:`\n📁 `Details - تفاصيل إضافية (اختياري):`\n\n**يرجى توفير أكبر قدر من التفاصيل**",
@@ -204,7 +204,7 @@ module.exports = {
         label: "شكوى على لاعب",
         emoji: "🎫",
         description: "تقديم شكوى على لاعب آخر",
-        categoryId: "YOUR_DISCORD_ID", // ضع هنا معرّف القناة المطابقة في سيرفرك (Channel ID)
+        categoryId: "YOUR_DISCORD_ID", // Replace with your Discord Channel ID
         supportRoleId: "YOUR_DISCORD_ID", // Role: Staff | Reports Manager
         questionnaire:
           "```fix\nاستبيان شكوى على لاعب```\n\n🆔 `Your Name - أسمك:`\n📅 `Date - تاريخ المُخالفة:`\n👤 `ID - هوية المُخالف:`\n📋 `The Rule - القانون المُنتهك:`\n📄 `Explain The Issue - شرح المشكلة:`\n📁 `Video - دليل (لا يقل عن 10 دقائق):` [Go File](https://gofile.io/welcome)\n\n**يجب الالتزام بالاستبيان لتجنب أقفال التذكرة**",
@@ -266,7 +266,7 @@ module.exports = {
         label: "شكوى على إداري",
         emoji: "🎫",
         description: "تقديم شكوى على عضو في الإدارة",
-        categoryId: "YOUR_DISCORD_ID", // ضع هنا معرّف القناة المطابقة في سيرفرك (Channel ID)
+        categoryId: "YOUR_DISCORD_ID", // Replace with your Discord Channel ID
         supportRoleId: "YOUR_DISCORD_ID", // Role: Staff | High Management
         questionnaire:
           "```fix\nاستبيان شكوى على إداري```\n\n🆔 `Your Name - أسمك:`\n🕵️ `Staff Name - أسم الأداري:`\n📅 `Date - تاريخ المُخالفة:`\n👤 `ID - هوية المُخالف:`\n📋 `The Rule - القانون المُنتهك:`\n📄 `Explain The Issue - شرح المشكلة:`\n📁 `Video - دليل (لا يقل عن 10 دقائق):` [Go File](https://gofile.io/welcome)\n\n**يجب الالتزام بالاستبيان لتجنب أقفال التذكرة**",
@@ -337,7 +337,7 @@ module.exports = {
         label: "مراجعة باند",
         emoji: "🎫",
         description: "لتقديم طلب مراجعة أو فك الحظر (الباند).",
-        categoryId: "YOUR_DISCORD_ID", // ضع هنا معرّف القناة المطابقة في سيرفرك (Channel ID)
+        categoryId: "YOUR_DISCORD_ID", // Replace with your Discord Channel ID
         supportRoleId: "YOUR_DISCORD_ID", // Role: Staff | Banned Ticket
         questionnaire:
           "```fix\nاستبيان فك حظر```\n\n🆔 `Your Name - أسمك:`\n💻 `Ban-ID - كود الحظر:`\n🕐 `Ban-Time - مدة الحظر:`\n📸 `Ban Image - صورة للحظر:`\n✏️ `Ban-Reason - سبب الحظر:`\n📄 `Explain The Issue - شرح المشكلة:`\n📖 `Why revoke - سبب مقنع لفك الحظر:`\n📁 `Video - دليل (لا يقل عن 10 دقائق):` [Go File](https://gofile.io/welcome)\n\n**يجب الالتزام بالاستبيان لتجنب أقفال التذكرة**",
@@ -416,7 +416,7 @@ module.exports = {
         label: "طلب تعويض",
         emoji: "🎫",
         description: "طلب تعويض عن خسارة أو ضرر",
-        categoryId: "YOUR_DISCORD_ID", // ضع هنا معرّف القناة المطابقة في سيرفرك (Channel ID)
+        categoryId: "YOUR_DISCORD_ID", // Replace with your Discord Channel ID
         supportRoleId: "YOUR_DISCORD_ID", // Role: Staff | Compensation official
         questionnaire:
           "```fix\nاستبيان تذكرة تعويض```\n\n🆔 `Your Name - أسمك:`\n🔧 `Missed items - المُعدات المفقودة:`\n📁 `Video - دليل عن طريق:` [Go File](https://gofile.io/welcome)\n\n**يجب الالتزام بالاستبيان لتجنب أقفال التذكرة**",
@@ -474,7 +474,7 @@ module.exports = {
         label: "المشاكل البرمجية وحل الثغرات",
         emoji: "🎫",
         description: "التبليغ عن مشاكل تقنية وثغرات في اللعبة.",
-        categoryId: "YOUR_DISCORD_ID", // ضع هنا معرّف القناة المطابقة في سيرفرك (Channel ID)
+        categoryId: "YOUR_DISCORD_ID", // Replace with your Discord Channel ID
         supportRoleId: "YOUR_DISCORD_ID", // Role: Staff | Dev Director
         questionnaire:
           "```fix\nاستبيان مشاكل برمجية```\n\n🆔 `Your Name - أسمك:`\n🔧 `The Issue - شرح الثغرة:`\n📁 `Video - دليل عن طريق:` [Go File](https://gofile.io/welcome)\n\n**يجب الالتزام بالاستبيان لتجنب أقفال التذكرة**",
@@ -529,7 +529,7 @@ module.exports = {
         label: "النقل الإداري",
         emoji: "🎫",
         description: "طلب نقل إداري",
-        categoryId: "YOUR_DISCORD_ID", // ضع هنا معرّف القناة المطابقة في سيرفرك (Channel ID)
+        categoryId: "YOUR_DISCORD_ID", // Replace with your Discord Channel ID
         supportRoleId: "YOUR_DISCORD_ID", // Role: Staff | Dev Director
         questionnaire:
           "```fix\nاستبيان مشاكل برمجية```\n\n🆔 `Your Name - أسمك:`\n🔧 `The Issue - شرح الثغرة:`\n📁 `Video - دليل عن طريق:` [Go File](https://gofile.io/welcome)\n\n**يجب الالتزام بالاستبيان لتجنب أقفال التذكرة**",
@@ -578,7 +578,7 @@ module.exports = {
         label: "استفسارات العسكرية",
         emoji: "🎫",
         description: "طرح استفسارات حول النظام العسكري.",
-        categoryId: "YOUR_DISCORD_ID", // ضع هنا معرّف القناة المطابقة في سيرفرك (Channel ID)
+        categoryId: "YOUR_DISCORD_ID", // Replace with your Discord Channel ID
         supportRoleId: "YOUR_DISCORD_ID", // Role: Military | Management
         questionnaire:
           "```fix\nاستبيان استفسارات عسكرية```\n\n🆔 `Your Name - أسمك:`\n📄 `Reason - سبب الاستفسار:`\n📁 `Video - دليل عن طريق:` [Go File](https://gofile.io/welcome)\n\n**يجب الالتزام في النموذج لتجنب إغلاق التذكرة**",
@@ -623,7 +623,7 @@ module.exports = {
         label: "شكوى على عسكري",
         emoji: "🎫",
         description: "تقديم شكوى ضد أحد العسكريين.",
-        categoryId: "YOUR_DISCORD_ID", // ضع هنا معرّف القناة المطابقة في سيرفرك (Channel ID)
+        categoryId: "YOUR_DISCORD_ID", // Replace with your Discord Channel ID
         supportRoleId: "YOUR_DISCORD_ID", // Role: Military | Complaints Official
         questionnaire:
           "```fix\nاستبيان شكوى على عسكري```\n\n👮 `Officer Name - أسم العسكري:`\n🆔 `BadgeNumber - كود العسكري:`\n📄 `Reason - سبب الشكوى:`\n📁 `Video - دليل عن طريق:` [Go File](https://gofile.io/welcome)\n\n**يجب الالتزام بالاستبيان لتجنب أقفال التذكرة**",
@@ -681,7 +681,7 @@ module.exports = {
         label: "تكت استفسارات عن الإسعاف",
         emoji: "🎫",
         description: "طرح استفسارات حول نظام الإسعاف.",
-        categoryId: "YOUR_DISCORD_ID", // ضع هنا معرّف القناة المطابقة في سيرفرك (Channel ID)
+        categoryId: "YOUR_DISCORD_ID", // Replace with your Discord Channel ID
         supportRoleId: "YOUR_DISCORD_ID", // Role: EMS | Management
         questionnaire:
           "```fix\nاستبيان استفسارات الإسعاف```\n\n🆔 `Your Name - أسمك:`\n📄 `Question - سؤالك:`\n📁 `Details - تفاصيل إضافية (اختياري):`\n\n**يرجى توفير أكبر قدر من التفاصيل**",
@@ -725,7 +725,7 @@ module.exports = {
         label: "شكوى على مسعف",
         emoji: "🎫",
         description: "تقديم شكوى ضد أحد المسعفين.",
-        categoryId: "YOUR_DISCORD_ID", // ضع هنا معرّف القناة المطابقة في سيرفرك (Channel ID)
+        categoryId: "YOUR_DISCORD_ID", // Replace with your Discord Channel ID
         supportRoleId: "YOUR_DISCORD_ID", // Role: EMS | Complaints Manager
         questionnaire:
           "```fix\nاستبيان شكوى على مسعف```\n\n🆔 `Your Name - أسمك:`\n🕵️ `Medic Name - أسم المسعف:`\n📅 `Date - تاريخ المُخالفة:`\n📄 `Reason - سبب الشكوى:`\n📁 `Video - دليل عن طريق:` [Go File](https://gofile.io/welcome)\n\n**يجب الالتزام بالاستبيان لتجنب أقفال التذكرة**",
@@ -788,7 +788,7 @@ module.exports = {
         label: "استفسارات وزارة العدل",
         emoji: "🎫",
         description: "طرح استفسارات حول نظام وزارة العدل.",
-        categoryId: "YOUR_DISCORD_ID", // ضع هنا معرّف القناة المطابقة في سيرفرك (Channel ID)
+        categoryId: "YOUR_DISCORD_ID", // Replace with your Discord Channel ID
         supportRoleId: "YOUR_DISCORD_ID", // Role: MOJ | Management
         questionnaire:
           "```fix\nاستبيان استفسارات وزارة العدل```\n\n🆔 `Your Name - أسمك:`\n📄 `Question - سؤالك:`\n📁 `Details - تفاصيل إضافية (اختياري):`\n\n**يرجى توفير أكبر قدر من التفاصيل**",
@@ -832,7 +832,7 @@ module.exports = {
         label: "شكوى على محامي",
         emoji: "🎫",
         description: "تقديم شكوى ضد أحد المحامين.",
-        categoryId: "YOUR_DISCORD_ID", // ضع هنا معرّف القناة المطابقة في سيرفرك (Channel ID)
+        categoryId: "YOUR_DISCORD_ID", // Replace with your Discord Channel ID
         supportRoleId: "YOUR_DISCORD_ID", // Role: Lawyer | Complaints Official
         questionnaire:
           "```fix\nاستبيان شكوى على محامي```\n\n🆔 `Your Name - أسمك:`\n🕵️ `Lawyer Name - أسم المحامي:`\n📅 `Date - تاريخ المُخالفة:`\n📄 `Reason - سبب الشكوى:`\n📁 `Video - دليل عن طريق:` [Go File](https://gofile.io/welcome)\n\n**يجب الالتزام بالاستبيان لتجنب أقفال التذكرة**",
@@ -900,7 +900,7 @@ module.exports = {
         label: "تكت المتجر",
         emoji: "🎫",
         description: "شراء منتج من المتجر.",
-        categoryId: "YOUR_DISCORD_ID", // ضع هنا معرّف القناة المطابقة في سيرفرك (Channel ID)
+        categoryId: "YOUR_DISCORD_ID", // Replace with your Discord Channel ID
         supportRoleId: "YOUR_DISCORD_ID", // Role: Staff | Payment Member
         questionnaire:
           "```fix\nاستبيان المتجر```\n\n🆔 `Your Name - أسمك:`\n📄 `Product - المنتج المطلوب:`\n📁 `Details - تفاصيل الطلب:`\n\n**يرجى توفير جميع التفاصيل المطلوبة**",
@@ -944,7 +944,7 @@ module.exports = {
         label: "تكت تواصل مع اللوق تيم",
         emoji: "🎫",
         description: "التواصل مع فريق اللوق تيم لطلب مساعدة أو متابعة.",
-        categoryId: "YOUR_DISCORD_ID", // ضع هنا معرّف القناة المطابقة في سيرفرك (Channel ID)
+        categoryId: "YOUR_DISCORD_ID", // Replace with your Discord Channel ID
         supportRoleId: "YOUR_DISCORD_ID", // Role: LC Log Team
         questionnaire:
           "```fix\nاستبيان لوق تيم```\n\n🆔 `Your Name - أسمك:`\n📄 `Explain The Issue - شرح المشكلة:`\n📁 `Video - دليل (لا يقل عن 10 دقائق):` [Go File](https://gofile.io/welcome)\n\n**يجب الالتزام بالاستبيان لتجنب أقفال التذكرة**",
@@ -1000,7 +1000,7 @@ module.exports = {
         emoji: "🎥",
         description:
           "التواصل مع المسؤولين عن صناع المحتوى لطرح استفسارات أو تقديم طلبات.",
-        categoryId: "YOUR_DISCORD_ID", // ضع هنا معرّف القناة المطابقة في سيرفرك (Channel ID)
+        categoryId: "YOUR_DISCORD_ID", // Replace with your Discord Channel ID
         supportRoleId: "YOUR_DISCORD_ID", // Role: Staff | Content Creator Manager
         questionnaire:
           "```fix\nاستبيان صناع المحتوى```\n\n🆔 `Your Name - أسمك:`\n📄 `Topic - الموضوع:`\n💬 `Message - الرسالة:`\n🎥 `Portfolio (اختياري):`\n\n**شكراً لتواصلك معنا**",
@@ -1058,7 +1058,7 @@ module.exports = {
         label: "مشكلة تفعيل",
         emoji: "🎫",
         description: "مشكلة في اختبار تفعيل أو وايت ليست",
-        categoryId: "YOUR_DISCORD_ID", // ضع هنا معرّف القناة المطابقة في سيرفرك (Channel ID)
+        categoryId: "YOUR_DISCORD_ID", // Replace with your Discord Channel ID
         supportRoleId: "YOUR_DISCORD_ID", // Role: Staff | Activation Manager
         extraRoles: [
           "YOUR_DISCORD_ID", // Role: Staff | Activation Manager

@@ -1,35 +1,14 @@
-﻿# 📜 Changelog & Version History
+﻿# Changelog
 
-> توثيق لكافة التحديثات، الميزات الجديدة، التحسينات، والإصلاحات الأمنية لمشروع **Discord RP Suite Bot**.
+## v2.1.0
+- **Voice Activation 2.0:** Added live 5-room monitor, 3-attempt lifecycle with 24-hour cooldowns, in-room 6-question scoring rubric, and automatic prompt cleanup on room exit.
+- **Smart Voice Support:** Added 5-minute queue wait and overtime alerts, plus safe feedback routing when sessions are closed by staff.
+- **Web Dashboard:** Integrated Express 5 web dashboard with session authentication and live configuration overrides.
 
----
+## v2.0.0
+- **Clean Architecture Refactor:** Separated codebase into `commands`, `events`, `handlers`, `systems`, `config`, `database`, and `utils` layers.
+- **Interactive `/setup` Suite:** Added centralized configuration and two-way sync.
+- **Centralized Moderation Logs:** Unified punishment and security logging.
 
-## [v2.1.0] - 2026-09-20
-### 🎙️ Voice Activation 2.0 (التفعيل الصوتي المطور)
-- **Live Room Monitor:** لوحة تفاعلية حية لمراقبة حالة رومات التفعيل الـ 5 بالوقت الفعلي في `#activation-channel`.
-- **3-Attempts Lifecycle:** نظام تتبع محاولات التفعيل لـ 3 فرص مع كول داون 24 ساعة للفرصة 1 و 2، وحظر دائم ورتبة `مرفوض` بعد المحاولة 3.
-- **Whitelist Shield:** منع الأعضاء الحاصلين على رتبة `𝐖𝐡𝐢𝐭𝐞𝐥𝐢𝐬𝐭𝐞𝐝` من الضغط على أزرار التقديم مع إشعار خاص.
-- **Admin Control Toggle:** إضافة زر فتح/إغلاق استقبال التفعيل في لوحة الإدارة (`#activation-channel`) لإخفاء أزرار الزوار فورياً.
-- **In-Room Scoring Rubric:** لوحة تحكم داخل الروم الصوتي لتقييم الـ 6 أسئلة مع رسوب تلقائي عند 4 أخطاء فأكثر.
-- **Comprehensive Logging:** سجلات تفعيل تفصيلية في `#activation-channel` تشمل الروم، الإداري، المتقدم، المحاولة، النتيجة، والرتب المعدلة.
-
-### 🎧 Smart Voice Support & Room Departure Auto-Cleanup
-- **Instant Prompt Cleanup:** تنظيف وحذف تلقائي لرسائل الإمبد وأزرار التحكم من شات الروم الصوتي فور خروج اللاعب أو فصله في رومات (الدعم الفني، مقابلات الإدارة، والتفعيل).
-- **Safe Feedback Routing:** منع إرسال رسائل استبيان التقييم في الخاص للاعب عند خروجه أو فصله بنفسه من الدعم الفني، وإرسالها فقط عند إنهاء الجلسة يدوياً من قبل الإداري.
-- **Overtime & Queue Alerts:** مراقبة فورية لانتظار الأعضاء لأكثر من 5 دقائق وجلسات الدعم التي تتجاوز 5 دقائق في `#support-alerts-channel`.
-
----
-
-## [v2.0.0] - 2026-09-16
-### ✨ Clean Architecture & 100% Open Source
-- **Complete Deobfuscation:** فك تشفير وتطهير جميع الملفات المشفرة القديمة (14 ملفاً) وإلغاء مكتبات التعتيم بالكامل.
-- **Clean Architecture Refactor:** تقسيم المشروع إلى طبقات معمارية واضحة (`Presentation`, `Handlers`, `Domain Systems`, `Config`, `Persistence`).
-- **Interactive `/setup` Suite:** لوحة إعداد مركزية بقوائم بحث وتحديد مسبق ومزامنة ثنائية مع ملفات الكونفينق.
-- **Server State & Scheduling (`/open`):** نظام جدولة أوقات الفتح اليومية وإعلانات الصيانة والإغلاق مع مودالات مخصصة.
-- **Central Action Logs:** توجيه إجراءات العقوبات إلى روم `#warnings-log-channel` المركزي مع السجلات المخصصة.
-
----
-
-## [v1.0.0] - Initial Release
-- الإطلاق الأولي لأنظمة الإدارة، التذاكر، النقاط، والمراقبة لسيرفرات FiveM Roleplay.
-
+## v1.0.0
+- Initial release with core moderation, ticket, staff points, and roleplay server management systems.

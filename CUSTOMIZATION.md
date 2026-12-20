@@ -1,36 +1,36 @@
-# دليل التعديل السريع وإضافة المتطلبات (Quick Customization Guide)
+# Quick Customization Guide
 
-تم تنظيف هذا المشروع بالكامل من جميع معرّفات Discord الخاصة (IDs)، والإيموجيات المخصصة، وأسماء السيرفرات، لتتمكن من تعديله وتشغيله على أي سيرفر خلال دقائق.
-
----
-
-## 1. أين تضع الأسرار وبيانات الاتصال؟
-انسخ `.env.example` إلى `.env` وعدّل القيم التالية:
-- `TOKEN` ← توكن البوت من Discord Developer Portal
-- `CLIENT_ID` ← معرّف تطبيق البوت (Application ID)
-- `GUILD_ID` ← معرّف سيرفرك (Server ID)
-- `OWNER_ID` ← معرّف حسابك كمالك للبوت (User ID)
-- `SESSION_SECRET` و`DASHBOARD_PASSWORD` ← مفاتيح حماية لوحة التحكم الويب
-- `DB_*` ← بيانات MySQL (اختياري؛ يعمل البوت محلياً حتى بدونها لبعض الأنظمة)
+All private Discord IDs, custom server emojis, server names, and secrets have been stripped from this repository so you can configure and deploy it on any Discord server in minutes.
 
 ---
 
-## 2. ماذا تعني `"YOUR_DISCORD_ID"` وأين تعدّلها؟
-أي مكان يحتوي القيمة `"YOUR_DISCORD_ID"` داخل مجلد `src/config/` يدل على معرّف Discord خاص بسيرفرك (قناة، رتبة، أو فئة Category).
-
-### أسرع طريقتين للضبط:
-1. **الطريقة الأسرع (تلقائياً):** شغّل البوت واستخدم أمر **`/setup`** داخل سيرفرك أو افتح **لوحة التحكم الويب** لربط القنوات والرتب مباشرة دون تعديل الكود يدوياً.
-2. **الطريقة اليدوية السريعة:** عدّل الملفات المناسبة في `src/config/`:
-   - `src/config/channels.config.js` ← قنوات السجلات (Logs) والتنبيهات
-   - `src/config/activation.config.js` ← رومات ورتب التفعيل الصوتي
-   - `src/config/voice.config.js` ← رومات الدعم الصوتي وتنبيهات الانتظار
-   - `src/config/tickets.config.js` ← فئات التذاكر وقنوات السجلات ورتب الدعم
-   - `src/config/staffManagement.config.js` ← رتب الإدارة والمقابلات
-   - `src/config/emojis.config.js` ← جميع الإيموجيات (افتراضياً Unicode قياسية؛ يمكنك استبدال أي منها بإيموجي سيرفرك)
-   - `src/config/colors.config.js` ← ألوان الـ Embeds الموحدة
+## 1. Environment Variables & Secrets
+Copy `.env.example` to `.env` and fill in:
+- `TOKEN` — Discord bot token from the Discord Developer Portal
+- `CLIENT_ID` — Bot Application ID
+- `GUILD_ID` — Target Discord Server ID
+- `OWNER_ID` — Bot Owner User ID
+- `SESSION_SECRET` & `DASHBOARD_PASSWORD` — Web dashboard authentication secrets
+- `DB_*` — MySQL credentials (optional; local fallback is supported)
 
 ---
 
-## 3. كيفية الحصول على معرّف Discord (ID)
-1. في Discord: **User Settings → Advanced → فعّل Developer Mode**.
-2. اضغط بزر الفأرة الأيمن على أي سيرفر أو قناة أو رتبة أو عضو ← اختر **Copy ID**.
+## 2. Replacing `"YOUR_DISCORD_ID"` Placeholders
+Every `"YOUR_DISCORD_ID"` placeholder inside `src/config/` marks a Discord Channel ID, Role ID, or Category ID for your server.
+
+### Fastest Ways to Configure:
+1. **Automatic (Recommended):** Start the bot and run **`/setup`** in Discord or open the **Web Dashboard** to bind channels and roles interactively without editing code.
+2. **Manual:** Update the relevant module in `src/config/`:
+   - `src/config/channels.config.js` — Logging and alert channels
+   - `src/config/activation.config.js` — Voice activation channels and roles
+   - `src/config/voice.config.js` — Voice support queue and alert channels
+   - `src/config/tickets.config.js` — Ticket categories, log channels, and support roles
+   - `src/config/staffManagement.config.js` — Staff hierarchy and interview roles
+   - `src/config/emojis.config.js` — All UI emojis (standard Unicode by default; swap in custom server emojis if desired)
+   - `src/config/colors.config.js` — Unified embed colors
+
+---
+
+## 3. How to Copy Discord IDs
+1. Open Discord: **User Settings → Advanced → Enable Developer Mode**.
+2. Right-click any server, channel, role, or user and click **Copy ID**.

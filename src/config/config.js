@@ -1,8 +1,8 @@
 ﻿/**
  * ============================================================
- * [إعدادات قابلة للتعديل السريع | Quick Configuration]
- * - استبدل كل "YOUR_DISCORD_ID" بمعرّف القناة أو الرتبة أو الفئة في سيرفرك.
- * - يمكنك أيضاً ضبط المعرّفات تلقائياً عبر أمر /setup أو لوحة التحكم الويب.
+ * [Quick Configuration]
+ * - Replace every "YOUR_DISCORD_ID" with your server's Channel, Role, or Category ID.
+ * - You can also bind IDs automatically via /setup or the Web Dashboard.
  * ============================================================
  */
 /**
@@ -95,7 +95,7 @@ const CONFIG = {
   // ══════════════════════════════════════════════════════════════════════════
   NOTE_SYSTEM: {
     ENABLED: true,
-    LOG_CHANNEL_ID: channelsConfig.CHANNELS.NOTES_LOG || "YOUR_DISCORD_ID", // ضع هنا معرّف القناة المطابقة في سيرفرك (Channel ID)
+    LOG_CHANNEL_ID: channelsConfig.CHANNELS.NOTES_LOG || "YOUR_DISCORD_ID", // Replace with your Discord Channel ID
   },
 
   // ══════════════════════════════════════════════════════════════════════════
@@ -103,7 +103,7 @@ const CONFIG = {
   // ══════════════════════════════════════════════════════════════════════════
   CLEAR_COMMAND: {
     ENABLED: true,
-    LOG_CHANNEL_ID: channelsConfig.CHANNELS.CLEAR_LOG || "YOUR_DISCORD_ID", // ضع هنا معرّف القناة المطابقة في سيرفرك (Channel ID)
+    LOG_CHANNEL_ID: channelsConfig.CHANNELS.CLEAR_LOG || "YOUR_DISCORD_ID", // Replace with your Discord Channel ID
   },
 
   // ══════════════════════════════════════════════════════════════════════════
@@ -111,7 +111,7 @@ const CONFIG = {
   // ══════════════════════════════════════════════════════════════════════════
   HIRE_COMMAND: {
     ENABLED: true,
-    LOG_CHANNEL_ID: channelsConfig.CHANNELS.HIRE_LOG || "YOUR_DISCORD_ID", // ضع هنا معرّف القناة المطابقة في سيرفرك (Channel ID)
+    LOG_CHANNEL_ID: channelsConfig.CHANNELS.HIRE_LOG || "YOUR_DISCORD_ID", // Replace with your Discord Channel ID
   },
 
   // ══════════════════════════════════════════════════════════════════════════
@@ -120,7 +120,7 @@ const CONFIG = {
   MANAGE_ADMIN: {
     ENABLED: true,
     LOG_CHANNEL_ID:
-      channelsConfig.CHANNELS.MANAGE_ADMIN_LOG || "YOUR_DISCORD_ID", // ضع هنا معرّف القناة المطابقة في سيرفرك (Channel ID)
+      channelsConfig.CHANNELS.MANAGE_ADMIN_LOG || "YOUR_DISCORD_ID", // Replace with your Discord Channel ID
     ALLOWED_ROLE_IDS: MANAGE_ADMIN_ALLOWED_ROLE_IDS,
   },
 
@@ -142,7 +142,7 @@ const CONFIG = {
   ADMIN_DASHBOARD: {
     ENABLED: true,
     CHANNEL_ID:
-      channelsConfig.CHANNELS.ADMIN_DASHBOARD_CHANNEL || "YOUR_DISCORD_ID", // ضع هنا معرّف القناة المطابقة في سيرفرك (Channel ID)
+      channelsConfig.CHANNELS.ADMIN_DASHBOARD_CHANNEL || "YOUR_DISCORD_ID", // Replace with your Discord Channel ID
     MESSAGE_ID: "",
     BUTTON_PERMISSIONS: {
       BAN: [],
@@ -275,7 +275,7 @@ const CONFIG = {
     SEND_AT_HOURS: [6, 15, 21, 0], // الساعات المحددة للإرسال (24 ساعة)
     COLOR: "#5C623C",
     USE_SPECIFIC_TIMES: true, // استخدام أوقات محددة بدلاً من الفترة
-    CHANNEL_ID: "YOUR_DISCORD_ID", // ضع هنا معرّف القناة المطابقة في سيرفرك (Channel ID)
+    CHANNEL_ID: "YOUR_DISCORD_ID", // Replace with your Discord Channel ID
     USE_EMBED: true,
   },
 
@@ -296,7 +296,7 @@ const CONFIG = {
   // ══════════════════════════════════════════════════════════════════════════
   SERVER_STATUS_EMBED: {
     ENABLED: false,
-    CHANNEL_ID: "YOUR_DISCORD_ID", // ضع هنا معرّف القناة المطابقة في سيرفرك (Channel ID)
+    CHANNEL_ID: "YOUR_DISCORD_ID", // Replace with your Discord Channel ID
     MENTION: "@everyone", // من تنشر له الرسالة (اتركه فارغ للعدم)
     TITLE: "The Server is Now Live!", // عنوان الإمبد
 
@@ -380,7 +380,7 @@ const CONFIG = {
   // ─── إدارة الطاقم الإداري (Manage Admin) ──────────────────────────────────
   MANAGE_ADMIN: {
     LOG_CHANNEL_ID:
-      channelsConfig.CHANNELS?.MANAGE_ADMIN_LOG || "YOUR_DISCORD_ID", // ضع هنا معرّف القناة المطابقة في سيرفرك (Channel ID)
+      channelsConfig.CHANNELS?.MANAGE_ADMIN_LOG || "YOUR_DISCORD_ID", // Replace with your Discord Channel ID
   },
 
   // ─── نظام الصوت المتقدم ───────────────────────────────────────────────────

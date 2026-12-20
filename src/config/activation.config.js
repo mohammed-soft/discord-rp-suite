@@ -1,8 +1,8 @@
 ﻿/**
  * ============================================================
- * [إعدادات قابلة للتعديل السريع | Quick Configuration]
- * - استبدل كل "YOUR_DISCORD_ID" بمعرّف القناة أو الرتبة أو الفئة في سيرفرك.
- * - يمكنك أيضاً ضبط المعرّفات تلقائياً عبر أمر /setup أو لوحة التحكم الويب.
+ * [Quick Configuration]
+ * - Replace every "YOUR_DISCORD_ID" with your server's Channel, Role, or Category ID.
+ * - You can also bind IDs automatically via /setup or the Web Dashboard.
  * ============================================================
  */
 /**
@@ -39,25 +39,25 @@ module.exports = {
     FAIL_COOLDOWN_HOURS: 24, // 24 hours retry cooldown
 
     // 📡 Channels
-    ACTIVATION_WAITING_VC_ID: "YOUR_DISCORD_ID", // ضع هنا معرّف القناة المطابقة في سيرفرك (Channel ID)
-    REACTIVATION_WAITING_VC_ID: "YOUR_DISCORD_ID", // ضع هنا معرّف القناة المطابقة في سيرفرك (Channel ID)
-    APPLY_PANEL_CHANNEL_ID: "YOUR_DISCORD_ID", // ضع هنا معرّف القناة المطابقة في سيرفرك (Channel ID)
-    QUEUE_PANEL_CHANNEL_ID: "YOUR_DISCORD_ID", // ضع هنا معرّف القناة المطابقة في سيرفرك (Channel ID)
-    ACTIVATION_LOG_CHANNEL_ID: "YOUR_DISCORD_ID", // ضع هنا معرّف القناة المطابقة في سيرفرك (Channel ID)
-    WELCOME_CHANNEL_ID: "YOUR_DISCORD_ID", // ضع هنا معرّف القناة المطابقة في سيرفرك (Channel ID)
+    ACTIVATION_WAITING_VC_ID: "YOUR_DISCORD_ID", // Replace with your Discord Channel ID
+    REACTIVATION_WAITING_VC_ID: "YOUR_DISCORD_ID", // Replace with your Discord Channel ID
+    APPLY_PANEL_CHANNEL_ID: "YOUR_DISCORD_ID", // Replace with your Discord Channel ID
+    QUEUE_PANEL_CHANNEL_ID: "YOUR_DISCORD_ID", // Replace with your Discord Channel ID
+    ACTIVATION_LOG_CHANNEL_ID: "YOUR_DISCORD_ID", // Replace with your Discord Channel ID
+    WELCOME_CHANNEL_ID: "YOUR_DISCORD_ID", // Replace with your Discord Channel ID
 
     ACTIVATION_ROOMS: [
-      "YOUR_DISCORD_ID", // ضع هنا معرّف القناة المطابقة في سيرفرك (Channel ID)
-      "YOUR_DISCORD_ID", // ضع هنا معرّف القناة المطابقة في سيرفرك (Channel ID)
-      "YOUR_DISCORD_ID", // ضع هنا معرّف القناة المطابقة في سيرفرك (Channel ID)
-      "YOUR_DISCORD_ID", // ضع هنا معرّف القناة المطابقة في سيرفرك (Channel ID)
-      "YOUR_DISCORD_ID", // ضع هنا معرّف القناة المطابقة في سيرفرك (Channel ID)
+      "YOUR_DISCORD_ID", // Replace with your Discord Channel ID
+      "YOUR_DISCORD_ID", // Replace with your Discord Channel ID
+      "YOUR_DISCORD_ID", // Replace with your Discord Channel ID
+      "YOUR_DISCORD_ID", // Replace with your Discord Channel ID
+      "YOUR_DISCORD_ID", // Replace with your Discord Channel ID
     ],
 
     WAITING_ALERT: {
       ENABLED: true,
       WAIT_MINUTES: 5,
-      ALERT_CHANNEL_ID: "YOUR_DISCORD_ID", // ضع هنا معرّف القناة المطابقة في سيرفرك (Channel ID)
+      ALERT_CHANNEL_ID: "YOUR_DISCORD_ID", // Replace with your Discord Channel ID
       ALERT_ROLES: [
         "YOUR_DISCORD_ID", // Role: Staff | Activation Manager
         "YOUR_DISCORD_ID", // Role: Staff | Assist Activation Manager

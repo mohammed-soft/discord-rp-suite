@@ -1,8 +1,8 @@
 ﻿/**
  * ============================================================
- * [إعدادات قابلة للتعديل السريع | Quick Configuration]
- * - استبدل كل "YOUR_DISCORD_ID" بمعرّف القناة أو الرتبة أو الفئة في سيرفرك.
- * - يمكنك أيضاً ضبط المعرّفات تلقائياً عبر أمر /setup أو لوحة التحكم الويب.
+ * [Quick Configuration]
+ * - Replace every "YOUR_DISCORD_ID" with your server's Channel, Role, or Category ID.
+ * - You can also bind IDs automatically via /setup or the Web Dashboard.
  * ============================================================
  */
 /**
@@ -409,14 +409,14 @@ const DASHBOARD_ACTIONS = {
   // 📡 CHANNEL CONFIGURATIONS (for logging)
   // ══════════════════════════════════════════════════════════════════════════
   CHANNELS: {
-    BAN_LOG: "YOUR_DISCORD_ID", // ضع هنا معرّف القناة المطابقة في سيرفرك (Channel ID)
-    TEMP_BAN_LOG: "YOUR_DISCORD_ID", // ضع هنا معرّف القناة المطابقة في سيرفرك (Channel ID)
-    BLACKLIST_LOG: "YOUR_DISCORD_ID", // ضع هنا معرّف القناة المطابقة في سيرفرك (Channel ID)
-    WARN_LOG: "YOUR_DISCORD_ID", // ضع هنا معرّف القناة المطابقة في سيرفرك (Channel ID)
-    UNBAN_LOG: "YOUR_DISCORD_ID", // ضع هنا معرّف القناة المطابقة في سيرفرك (Channel ID)
-    UNBLACKLIST_LOG: "YOUR_DISCORD_ID", // ضع هنا معرّف القناة المطابقة في سيرفرك (Channel ID)
-    UNWARN_LOG: "YOUR_DISCORD_ID", // ضع هنا معرّف القناة المطابقة في سيرفرك (Channel ID)
-    ALL_ACTIONS_WARNINGS_LOG: "YOUR_DISCORD_ID", // ضع هنا معرّف القناة المطابقة في سيرفرك (Channel ID)
+    BAN_LOG: "YOUR_DISCORD_ID", // Replace with your Discord Channel ID
+    TEMP_BAN_LOG: "YOUR_DISCORD_ID", // Replace with your Discord Channel ID
+    BLACKLIST_LOG: "YOUR_DISCORD_ID", // Replace with your Discord Channel ID
+    WARN_LOG: "YOUR_DISCORD_ID", // Replace with your Discord Channel ID
+    UNBAN_LOG: "YOUR_DISCORD_ID", // Replace with your Discord Channel ID
+    UNBLACKLIST_LOG: "YOUR_DISCORD_ID", // Replace with your Discord Channel ID
+    UNWARN_LOG: "YOUR_DISCORD_ID", // Replace with your Discord Channel ID
+    ALL_ACTIONS_WARNINGS_LOG: "YOUR_DISCORD_ID", // Replace with your Discord Channel ID
   },
 
   // ══════════════════════════════════════════════════════════════════════════

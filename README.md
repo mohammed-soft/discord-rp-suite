@@ -1,82 +1,83 @@
 ﻿# Discord RP Suite
 
-منظومة إدارة متكاملة لسيرفرات Discord ومجتمعات Roleplay مبنية بـ **Node.js** و**Discord.js v14** وفق معمارية **Clean Architecture**، مع **لوحة تحكم ويب (Express Dashboard)** لإدارة الأنظمة والصلاحيات والرتب بدون إعادة تشغيل البوت.
+A modular Discord server management and Roleplay community bot built with **Node.js** and **Discord.js v14** following **Clean Architecture**, paired with a built-in **Express Web Dashboard** for managing channels, roles, permissions, and systems without restarting the bot.
 
 ---
 
-## المميزات الرئيسية
+## Key Features
 
-- **التفعيل الصوتي (Voice Activation 2.0):** مراقبة مباشرة لرومات التفعيل، نظام 3 محاولات مع كول داون 24 ساعة، تقييم 6 أسئلة داخل الروم، وتنظيف تلقائي للرسائل عند انتهاء المقابلة.
-- **الدعم الفني الصوتي الذكي:** طابور انتظار تلقائي، غرفة استعداد، تنبيهات تأخير (5 دقائق)، واستبيان تقييم رضا العضو.
-- **إدارة الطاقم والموارد البشرية (HR & Weekly Audit):** مقابلات الإدارة، احتساب النقاط تلقائياً، تدقيق أسبوعي (`/audit`)، وإدارة الإجازات والاستقالات (`/hr`).
-- **نظام التذاكر (Tickets):** أقسام متعددة مع تصدير سجل المحادثة (HTML Transcript) وحظر التذاكر المؤقت/الدائم.
-- **الحماية والرقابة (Anti-Nuke / Anti-Spam / Anti-Link):** مراقبة العمليات الحساسة وتسجيل العقوبات في قنوات السجلات المركزية.
-- **لوحة تحكم ويب مدمجة (`src/dashboard`):** واجهة ويب محمية بجلسات دخول (`express-session`) لإدارة القنوات والرتب والتذاكر وتفعيل/تعطيل الأنظمة.
+- **Voice Activation 2.0:** Real-time activation room monitoring, 3-attempt lifecycle with 24-hour cooldowns, in-room 6-question scoring rubric, and automatic message cleanup when sessions end.
+- **Smart Voice Support Queue:** Automated queue routing to available staff channels, ready-room countdowns, 5-minute wait/overtime alerts, and post-session feedback surveys.
+- **Staff Management, HR & Weekly Audit:** Staff interview workflow, automated points tracking, scheduled weekly audits (`/audit`), and leave/resignation management (`/hr`).
+- **Advanced Ticket System:** Multi-category ticket panels, HTML transcript exports, and temporary/permanent ticket bans.
+- **Security & Moderation:** Anti-Nuke, Anti-Spam, Anti-Link protection, and centralized moderation action logs.
+- **Built-in Web Dashboard (`src/dashboard`):** Session-authenticated Express web interface (`express-session`) for toggling modules, editing configurations, and browsing staff/member directories.
 
 ---
 
-## الهيكل البرمجي
+## Project Structure
 
 ```text
 discord-rp-suite/
-├── index.js                # نقطة تشغيل البوت والأنظمة ولوحة الويب
-├── deploy-commands.js      # تسجيل أوامر Slash في Discord API
-├── .env.example            # قالب متغيرات البيئة (بدون أسرار)
+├── index.js                # Main entry point (bot, systems, and web dashboard)
+├── deploy-commands.js      # Registers slash commands with Discord API
+├── .env.example            # Environment variables template (no secrets)
+├── CUSTOMIZATION.md        # Fast setup and ID/emoji customization guide
 └── src/
-    ├── commands/           # أوامر Slash (53 أمراً)
-    ├── config/             # ملفات إعدادات الأنظمة والقنوات والرتب
-    ├── dashboard/          # خادم Express وواجهة لوحة التحكم
-    ├── database/           # طبقة الاتصال بـ MySQL مع fallback محلي
-    ├── events/             # مستمعو أحداث Discord
-    ├── handlers/           # محمّلات الأوامر والأحداث
-    ├── systems/            # منطق الأعمال والأنظمة الأساسية
-    └── utils/              # أدوات ومساعدات عامة
+    ├── commands/           # 53 Discord slash commands
+    ├── config/             # Modular system, channel, role, color, and emoji configs
+    ├── dashboard/          # Express server and web dashboard UI
+    ├── database/           # MySQL connection layer with local JSON fallback
+    ├── events/             # Discord event listeners
+    ├── handlers/           # Command and event loaders
+    ├── systems/            # Core business logic and background systems
+    └── utils/              # Shared helpers and utilities
 ```
 
 ---
 
-## المتطلبات
+## Requirements
 
-- **Node.js** بإصدار `v18+` (يُفضّل `v20 LTS` أو أحدث)
-- تطبيق بوت في [Discord Developer Portal](https://discord.com/developers/applications) مع تفعيل:
+- **Node.js** `v18+` (`v20 LTS` or newer recommended)
+- A Discord Bot application from the [Discord Developer Portal](https://discord.com/developers/applications) with the following Privileged Gateway Intents enabled:
   - `Presence Intent`
   - `Server Members Intent`
   - `Message Content Intent`
-- **MySQL** (اختياري؛ تتوفر آلية fallback محلية لبعض الأنظمة)
+- **MySQL** (optional; local JSON fallback is supported for core features)
 
 ---
 
-## طريقة الاستخدام والتشغيل
+## Installation & Usage
 
-### 1. تثبيت الحزم
+### 1. Install Dependencies
 ```bash
 npm install
 ```
 
-### 2. إعداد متغيرات البيئة
-انسخ ملف القالب `.env.example` إلى ملف جديد باسم `.env` وأدخل بياناتك:
+### 2. Configure Environment Variables
+Copy `.env.example` to `.env` and fill in your credentials:
 ```bash
 cp .env.example .env
 ```
-املأ القيم المطلوبة داخل `.env`:
-- `TOKEN`: توكن البوت من Discord Developer Portal
-- `CLIENT_ID` و`GUILD_ID` و`OWNER_ID`: معرّفات البوت والسيرفر والمالك
-- `SESSION_SECRET` و`DASHBOARD_PASSWORD`: مفتاح الجلسة وكلمة مرور لوحة التحكم
+Required values in `.env`:
+- `TOKEN`: Your Discord bot token
+- `CLIENT_ID`, `GUILD_ID`, `OWNER_ID`: Your application, server, and owner Discord IDs
+- `SESSION_SECRET` & `DASHBOARD_PASSWORD`: Strong secret and password for the web dashboard
 
-### 3. ضبط معرّفات القنوات والرتب
-- جميع المعرّفات الافتراضية في مجلد `src/config/` مضبوطة على القيمة التوضيحية (`YOUR_DISCORD_ID`) لحماية الخصوصية.
-- راجع دليل التعديل السريع **[CUSTOMIZATION.md](./CUSTOMIZATION.md)** لمعرفة دلالة كل ملف وكيفية إضافة متطلباتك خلال دقائق، أو استخدم أمر **`/setup`** / **لوحة التحكم الويب** للربط التلقائي.
+### 3. Configure Channels, Roles & Emojis
+- All server-specific IDs in `src/config/` are set to `"YOUR_DISCORD_ID"` placeholders for privacy.
+- See **[CUSTOMIZATION.md](./CUSTOMIZATION.md)** for a quick file-by-file map, or use the **`/setup`** slash command / **Web Dashboard** to bind your server channels and roles automatically.
 
-### 4. تسجيل أوامر Slash (مرة واحدة أو عند تحديث الأوامر)
+### 4. Register Slash Commands
 ```bash
 node deploy-commands.js
 ```
 
-### 5. تشغيل البوت ولوحة التحكم
+### 5. Run the Bot & Web Dashboard
 ```bash
 node index.js
 ```
-أو للتشغيل المستمر على خادم باستخدام **PM2**:
+For production with **PM2**:
 ```bash
 npm install -g pm2
 pm2 start index.js --name "discord-rp-suite"
@@ -84,21 +85,32 @@ pm2 start index.js --name "discord-rp-suite"
 
 ---
 
-## أبرز الأوامر
+## Core Slash Commands
 
-| الأمر | الوصف |
+| Command | Description |
 | :--- | :--- |
-| `/setup` | لوحة الإعداد والربط التفاعلية للقنوات والرتب |
-| `/admin_dashboard` | لوحة الإجراءات الإدارية والعقوبات |
-| `/audit` | التدقيق الأسبوعي ونقاط الإداريين |
-| `/staff` / `/points` | ملف الإداري وإدارة النقاط |
-| `/hr` / `/request-leave` | الإجازات والاستقالات |
-| `/ticket` / `/ticketban` | إدارة التذاكر وحظر التذاكر |
-| `/open` | فتح/إغلاق/صيانة السيرفر |
+| `/setup` | Interactive setup panel to bind channels, roles, and systems |
+| `/admin_dashboard` | Moderation & administrative action panel |
+| `/audit` | Weekly staff activity audit and points overview |
+| `/staff` / `/points` | Staff profile lookup and points management |
+| `/hr` / `/request-leave` | Staff leave requests and resignations |
+| `/ticket` / `/ticketban` | Ticket panel management and ticket bans |
+| `/open` | Server status announcements (open, closed, maintenance) |
 
 ---
 
-## تنبيه الخصوصية والأمان
+## Additional Documentation
 
-- **لا ترفع أبداً** ملف `.env` أو مجلدات `data/` و`logs/` و`dashboard-data/` إلى GitHub (جميعها محمية داخل `.gitignore`).
-- غيّر `SESSION_SECRET` و`DASHBOARD_PASSWORD` إلى قيم قوية قبل التشغيل الفعلي.
+- **[CUSTOMIZATION.md](./CUSTOMIZATION.md)** — Quick guide for replacing placeholders and customizing the bot
+- **[ARCHITECTURE.md](./ARCHITECTURE.md)** — Layered Clean Architecture overview
+- **[CONFIG_GUIDE.md](./CONFIG_GUIDE.md)** — Configuration modules reference
+- **[SECURITY.md](./SECURITY.md)** — Security practices and privacy checklist
+- **[CONTRIBUTING.md](./CONTRIBUTING.md)** — Development and contribution guidelines
+- **[CHANGELOG.md](./CHANGELOG.md)** — Version history
+
+---
+
+## Privacy & Security
+
+- **Never commit** `.env`, `data/`, `logs/`, or `dashboard-data/` (all excluded in `.gitignore`).
+- Always set a strong `SESSION_SECRET` and `DASHBOARD_PASSWORD` before exposing the dashboard.
